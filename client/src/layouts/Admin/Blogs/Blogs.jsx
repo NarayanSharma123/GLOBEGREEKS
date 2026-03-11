@@ -135,7 +135,7 @@ const Blogs = () => {
                 <div className="p-4 border-r border-gray-200 dark:border-gray-700 min-w-0">
                   <div className="flex flex-wrap gap-2">
                     {tagArray.length > 0 ? (
-                      tagArray.map((tag, i) => (
+                      [...tagArray].slice(0, 5).map((tag, i) => (
                         <span
                           key={i}
                           className="px-2 py-1 text-xs 
