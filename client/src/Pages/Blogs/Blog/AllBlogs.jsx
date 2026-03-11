@@ -85,12 +85,15 @@ const AllBlogs = ({ blogs, category }) => {
           <React.Fragment key={blog._id}>
             <div className="sm:w-[300px] w-[270px] md:w-[350px] mb-2 bg-white dark:bg-[#1E293B] rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
               {/* Image */}
-              <div className="h-40 relative w-full overflow-hidden">
-                <img
-                  src={blog.img}
-                  alt={blog.title}
-                  className="w-full h-full object-cover hover:scale-105 transition duration-300"
-                />
+              <div className="sm:w-[300px] w-[270px] md:w-[350px] mb-2 bg-white dark:bg-[#1E293B] rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
+                {/* Image */}
+                <div className="w-full">
+                  <img
+                    src={blog.img}
+                    alt={blog.title}
+                    className="w-full h-auto max-h-60 object-contain transition duration-300"
+                  />
+                </div>
               </div>
 
               {/* Content */}
