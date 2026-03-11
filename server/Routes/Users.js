@@ -1,0 +1,19 @@
+import express from "express";
+import {
+  signup,
+  login,
+  profile,
+  editProfile,
+  deleteAccount,
+} from "../Controllers/User.js";
+import { authMiddleware } from "../middleware/authMiddleware.js";
+
+const router = express.Router();
+
+router.post("/signup", signup);
+router.post("/login", login);
+router.get("/profile", authMiddleware, profile);
+router.put("/profile/edit", authMiddleware, editProfile);
+router.delete("/delete-account", authMiddleware, deleteAccount);
+
+export default router;
