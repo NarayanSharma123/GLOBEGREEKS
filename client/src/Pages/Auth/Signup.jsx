@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../../utils/api";
-import SignupImg from "../../assets/signup.png";
+import SignupImg from "../../assets/Signup.png";
 
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import { toast } from "react-toastify";
