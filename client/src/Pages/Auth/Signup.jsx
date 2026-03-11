@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../../utils/api";
-import SignupImg from "../../assets/Signup.png";
+// import SignupImg from "../../assets/Signup.png";
 
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import { toast } from "react-toastify";
@@ -96,11 +96,11 @@ const Signup = () => {
     <div className="min-h-screen flex pt-33 items-center justify-center bg-gray-100 px-4 dark:bg-slate-950">
       <div className="max-w-4xl w-full bg-white shadow-xl rounded-3xl grid lg:grid-cols-2 gap-8 overflow-hidden dark:bg-slate-800">
         <div className="bg-gradient-to-br from-blue-600 to-purple-500 flex items-center justify-center p-10 animate__animated animate__fadeInLeft">
-          <img
+          {/* <img
             src={SignupImg}
             alt="Blog Signup Illustration"
             className="object-contain w-full max-w-sm"
-          />
+          /> */}
         </div>
 
         <div className="py-12 px-8 animate__animated animate__fadeInRight">
