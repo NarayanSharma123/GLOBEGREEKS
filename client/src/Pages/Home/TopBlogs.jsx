@@ -116,17 +116,19 @@ dark:text-gray-100 dark:bg-white/10 dark:shadow-md"
                   >
                     <div className="sm:w-[300px] w-[270px] md:w-[350px] mb-2 bg-white dark:bg-[#1E293B] rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
                       {/* Image */}
-                      <div className="h-40 relative w-full overflow-hidden">
+                      <div className="w-full overflow-hidden relative">
                         <img
                           src={blog.img}
                           alt={blog.title}
-                          className="w-full h-full object-cover hover:scale-105 transition duration-300"
+                          className="w-full h-auto max-h-60 object-contain hover:scale-105 transition duration-300"
                         />
+
+                        {/* Trending Badge */}
                         <div
-                          className="absolute top-3 left-3 inline-flex items-center gap-2 
-  bg-neutral-900 text-red-500 border border-red-500
-  dark:bg-red-900/40 dark:text-red-300 dark:border-red-500
-  px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide"
+                          className="absolute top-3 left-3 inline-flex items-center gap-2
+      bg-neutral-900 text-red-500 border border-red-500
+      dark:bg-red-900/40 dark:text-red-300 dark:border-red-500
+      px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide"
                         >
                           <FaBolt />
                           Trending

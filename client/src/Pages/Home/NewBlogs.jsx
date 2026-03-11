@@ -115,26 +115,26 @@ dark:text-gray-100 dark:bg-white/10 dark:shadow-md"
                   >
                     <div className="sm:w-[300px] w-[270px] md:w-[350px] mb-2 bg-white dark:bg-[#1E293B] rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
                       {/* Image */}
-                      <div className="h-40 relative w-full overflow-hidden">
+                      <div className="w-full overflow-hidden relative">
                         <img
                           src={blog.img}
                           alt={blog.title}
-                          className="w-full h-full object-cover hover:scale-105 transition duration-300"
+                          className="w-full h-auto max-h-60 object-contain hover:scale-105 transition duration-300"
                         />
+
+                        {/* NEW Badge */}
                         <div
                           className="absolute top-3 left-3 inline-flex items-center gap-1
-  bg-black/80 text-lime-400 border border-lime-400
-  px-4 py-1 rounded-full text-xs font-bold tracking-widest
-  shadow-[0_0_12px_rgba(132,204,22,0.7)]
-  
-  dark:bg-lime-900/30 dark:text-lime-300 dark:border-lime-500
-  dark:shadow-[0_0_10px_rgba(163,230,53,0.5)]"
+      bg-black/80 text-lime-400 border border-lime-400
+      px-4 py-1 rounded-full text-xs font-bold tracking-widest
+      shadow-[0_0_12px_rgba(132,204,22,0.7)]
+      dark:bg-lime-900/30 dark:text-lime-300 dark:border-lime-500
+      dark:shadow-[0_0_10px_rgba(163,230,53,0.5)]"
                         >
                           <FaBolt className="text-lime-300 dark:text-lime-200" />
                           NEW
                         </div>
                       </div>
-
                       {/* Content */}
                       <div className="p-4">
                         {/* Category + Date */}

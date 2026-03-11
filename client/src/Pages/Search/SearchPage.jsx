@@ -113,11 +113,11 @@ const SearchPage = () => {
           <React.Fragment key={blog._id}>
             <Link to={`/blogs/${blog._id}`}>
               <div className="sm:w-[300px] w-[270px] md:w-[350px] mb-2 bg-white dark:bg-[#1E293B] rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
-                <div className="h-40 relative w-full overflow-hidden">
+                <div className="w-full overflow-hidden relative">
                   <img
                     src={blog.img}
                     alt={blog.title}
-                    className="w-full h-full object-cover hover:scale-105 transition duration-300"
+                    className="w-full h-auto max-h-60 object-contain hover:scale-105 transition duration-300"
                   />
                 </div>
                 <div className="p-4">
