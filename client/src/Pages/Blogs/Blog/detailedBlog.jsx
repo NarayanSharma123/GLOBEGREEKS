@@ -163,7 +163,7 @@ const DetailedBlog = () => {
           return (
             <React.Fragment key={index}>
               <p className="mb-6 text-justify">{para}</p>
-              {(index + 1) % 3 === 0 && (
+              {(index + 1) % 5 === 0 && (
                 <div className="my-10">
                   <AdContainer />
                 </div>
