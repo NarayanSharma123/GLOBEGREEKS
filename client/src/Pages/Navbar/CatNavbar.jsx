@@ -2,154 +2,74 @@ import React from "react";
 import { MdKeyboardArrowRight, MdKeyboardArrowLeft } from "react-icons/md";
 
 const CatNavbar = ({ selectedCat, setSelectedCat }) => {
-  // const menus = [
-  //   { name: "All" },
-
-  //   // Core Tech
-  //   { name: "Tech" },
-  //   { name: "AI" },
-  //   { name: "ML" },
-  //   { name: "DL" },
-  //   { name: "GEN AI" },
-  //   { name: "Robotics" },
-  //   { name: "Automation" },
-  //   { name: "Future" },
-  //   { name: "Startups" },
-  //   { name: "Internet" },
-  //   { name: "Software" },
-  //   { name: "Hardware" },
-  //   { name: "Security" },
-  //   { name: "Cyber" },
-  //   { name: "Privacy" },
-  //   { name: "Cloud" },
-  //   { name: "Data" },
-  //   { name: "Analytics" },
-  //   { name: "Innovation" },
-  //   { name: "Research" },
-  //   { name: "Trends" },
-  //   { name: "Updates" },
-
-  //   // Web Development
-  //   { name: "WebDev" },
-  //   { name: "Frontend" },
-  //   { name: "Backend" },
-  //   { name: "Fullstack" },
-  //   { name: "APIs" },
-  //   { name: "UIUX" },
-  //   { name: "Debug" },
-  //   { name: "Tools" },
-
-  //   // Coding Languages
-  //   { name: "HTML" },
-  //   { name: "CSS" },
-  //   { name: "JavaScript" },
-  //   { name: "TypeScript" },
-  //   { name: "Python" },
-  //   { name: "Java" },
-  //   { name: "C" },
-
-  //   // Libraries / Frameworks (popular)
-  //   // Libraries / Frameworks
-  //   { name: "React" },
-  //   { name: "NextJS" },
-  //   { name: "NodeJS" },
-  //   { name: "Express" },
-
-  //   // Python Frameworks / Libraries
-  //   { name: "Django" },
-  //   { name: "Flask" },
-  //   { name: "FastAPI" },
-  //   { name: "NumPy" },
-  //   { name: "Pandas" },
-  //   { name: "TensorFlow" },
-  //   { name: "PyTorch" },
-  //   { name: "OpenCV" },
-  //   { name: "Scikit" },
-  //   { name: "Matplotlib" },
-
-  //   // Other Tech Areas
-  //   { name: "OpenSource" },
-  //   { name: "Linux" },
-  //   { name: "Databases" },
-  //   { name: "MongoDB" },
-  //   { name: "SQL" },
-  //   { name: "DevTips" },
-
-  //   { name: "Other" },
-  // ];
   const menus = [
     { name: "All" },
+
     // Core Tech
     { name: "Technology" },
     { name: "Artificial Intelligence" },
     { name: "Machine Learning" },
     { name: "Deep Learning" },
     { name: "Generative AI" },
-    { name: "Robotics Engineering" },
-    { name: "Automation Technology" },
+    { name: "Robotics" },
+    { name: "Automation" },
     { name: "Future Technology" },
-    { name: "Startup Ecosystem" },
-    { name: "Internet Technology" },
+    { name: "Startups" },
+    { name: "Internet" },
     { name: "Software Development" },
     { name: "Computer Hardware" },
     { name: "Cyber Security" },
-    { name: "Cybersecurity Threats" },
     { name: "Data Privacy" },
     { name: "Cloud Computing" },
     { name: "Data Science" },
     { name: "Data Analytics" },
-    { name: "Technology Innovation" },
-    { name: "Technology Research" },
-    { name: "Technology Trends" },
-    { name: "Technology Updates" },
+    { name: "Tech Innovation" },
+    { name: "Tech Trends" },
 
-    // Web Development
+    // Development
     { name: "Web Development" },
-    { name: "Frontend Development" },
-    { name: "Backend Development" },
-    { name: "Full Stack Development" },
-    { name: "API Development" },
+    { name: "DevOps" },
+    { name: "Software Engineering" },
+    { name: "Digital Transformation" },
+    { name: "IT Infrastructure" },
     { name: "UI UX Design" },
-    { name: "Debugging Techniques" },
+    { name: "Debugging" },
     { name: "Developer Tools" },
 
-    // Coding Languages
-    { name: "HTML Programming" },
-    { name: "CSS Styling" },
-    { name: "JavaScript Programming" },
-    { name: "TypeScript Programming" },
-    { name: "Python Programming" },
-    { name: "Java Programming" },
+    // Programming Languages
+    { name: "HTML" },
+    { name: "CSS" },
+    { name: "JavaScript" },
+    { name: "TypeScript" },
+    { name: "Python" },
+    { name: "Java" },
     { name: "C Programming" },
 
-    // Libraries / Frameworks
-    { name: "React.js Library" },
-    { name: "Next.js Framework" },
-    { name: "Node.js Runtime" },
-    { name: "Express.js Framework" },
+    // Frameworks
+    { name: "React.js" },
+    { name: "Next.js" },
+    { name: "Node.js" },
+    { name: "Express.js" },
 
-    // Python Frameworks / Libraries
-    { name: "Django Framework" },
-    { name: "Flask Framework" },
-    { name: "FastAPI Framework" },
-    { name: "NumPy Library" },
-    { name: "Pandas Library" },
-    { name: "TensorFlow Library" },
-    { name: "PyTorch Library" },
-    { name: "OpenCV Computer Vision" },
-    { name: "Scikit Learn Library" },
-    { name: "Matplotlib Visualization" },
+    // Data / Database
+    { name: "Databases" },
+    { name: "Computer Networking" },
+    { name: "Operating Systems" },
+    { name: "Natural Language Processing" },
+    { name: "Blockchain" },
+    { name: "Crypto" },
+    { name: "Computer" },
+    { name: "Emerging Technologies" },
 
-    // Other Tech Areas
-    { name: "Open Source Software" },
-    { name: "Linux Operating System" },
-    { name: "Database Systems" },
-    { name: "MongoDB Database" },
-    { name: "SQL Database" },
+    // Other
+    { name: "Open Source" },
+    { name: "Linux" },
+    { name: "Stories" },
     { name: "Developer Tips" },
 
     { name: "Other" },
   ];
+
   return (
     <div>
       {/* Navbar */}
