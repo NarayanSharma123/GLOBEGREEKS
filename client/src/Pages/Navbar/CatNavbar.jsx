@@ -163,7 +163,7 @@ const CatNavbar = ({ selectedCat, setSelectedCat }) => {
             <li
               key={idx}
               onClick={() => setSelectedCat(menu.name)}
-              className={`w-fit hover:bg-black dark:hover:bg-gray-800 flex justify-center items-center cursor-pointer p-1.5 ${
+              className={`inline-flex items-center justify-center whitespace-nowrap px-4 py-1.5 hover:bg-black dark:hover:bg-gray-800 cursor-pointer ${
                 selectedCat === menu.name && "bg-black dark:bg-gray-800"
               }`}
             >
