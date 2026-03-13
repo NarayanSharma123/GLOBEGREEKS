@@ -3,6 +3,8 @@ import { MdKeyboardArrowRight, MdKeyboardArrowLeft } from "react-icons/md";
 
 const CatNavbar = ({ selectedCat, setSelectedCat }) => {
   const menus = [
+    { name: "All" },
+
     // Core Tech
     { name: "Tech" },
     { name: "AI" },
