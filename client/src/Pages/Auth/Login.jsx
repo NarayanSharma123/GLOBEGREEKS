@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import api from "../../utils/api";
 import { Link } from "react-router-dom";
-import LoginImg from "../../assets/Login.png";
+import LoginImg from "../../assets/Login.jpeg";
 // import Audio from "../../assets/Audio/song.mp3";
 
 import { FiEye, FiEyeOff } from "react-icons/fi";
