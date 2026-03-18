@@ -48,7 +48,7 @@ const AllBlogs = ({ blogs, category }) => {
     e.preventDefault();
     e.stopPropagation();
 
-    const url = `${window.location.origin}/blogs/${blog._id}`;
+    const url = `${window.location.origin}/blogs/${blog.slug}`;
 
     try {
       // copy link
