@@ -2,6 +2,27 @@ import Blogs from "../Models/Blogs.js";
 import Like from "../Models/Like.js";
 import View from "../Models/View.js";
 
+const slugify = (title) => {
+  return title
+    .toLowerCase()
+    .trim()
+    .replace(/ /g, "-")
+    .replace(/[^\w-]+/g, "");
+};
+
+const generateUniqueSlug = async (title) => {
+  let baseSlug = slugify(title);
+  let slug = baseSlug;
+  let count = 1;
+
+  while (await Blogs.findOne({ slug })) {
+    slug = `${baseSlug}-${count}`;
+    count++;
+  }
+
+  return slug;
+};
+
 export const addBlogs = async (req, res) => {
   try {
     const { title, img, content, tags, category, viewsCount, likesCount } =
@@ -10,8 +31,11 @@ export const addBlogs = async (req, res) => {
       return res.status(400).json({ message: "All fields are required!" });
     }
 
+    const slug = await generateUniqueSlug(title);
+
     const newBlog = new Blogs({
       title,
+      slug,
       img,
       content,
       tags,
@@ -22,7 +46,11 @@ export const addBlogs = async (req, res) => {
 
     await newBlog.save();
 
-    res.status(200).json({ message: "New blog successfully added!" }, newBlog);
+    // res.status(200).json({ message: "New blog successfully added!" }, newBlog);
+    res.status(200).json({
+      message: "New blog successfully added!",
+      blog: newBlog,
+    });
   } catch (error) {
     res.status(500).json({ message: "Server Error" });
   }
@@ -53,10 +81,13 @@ export const getBlogs = async (req, res) => {
 
 export const getSingleBlogData = async (req, res) => {
   try {
-    const id = req.params.id;
-    const blog = await Blogs.findById(id);
+    // const id = req.params.id;
+    const { slug } = req.params;
+
+    const blog = await Blogs.findOne({ slug });
+
     if (!blog) {
-      return res.status(400).json(blog);
+      return res.status(404).json({ message: "Blog not found" });
     }
 
     res.status(200).json(blog);

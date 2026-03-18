@@ -66,7 +66,7 @@ const NewBlogs = () => {
     e.preventDefault();
     e.stopPropagation();
 
-    const url = `${window.location.origin}/blogs/${blog._id}`;
+    const url = `${window.location.origin}/blogs/${blog.slug}`;
 
     try {
       // copy link
@@ -110,7 +110,11 @@ dark:text-gray-100 dark:bg-white/10 dark:shadow-md"
               .map((blog) => {
                 return (
                   <Link
-                    to={isLoggedIn ? `/blogs/${blog._id}` : "/user/login"}
+                    to={
+                      isLoggedIn && blog?.slug
+                        ? `/blogs/${blog.slug}`
+                        : "/user/login"
+                    }
                     key={blog._id}
                   >
                     <div className="sm:w-[300px] w-[270px] md:w-[350px] mb-2 bg-white dark:bg-[#1E293B] rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">

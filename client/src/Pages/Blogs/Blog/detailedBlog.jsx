@@ -14,14 +14,15 @@ const DetailedBlog = () => {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  const { id } = useParams();
+  const { slug } = useParams();
 
   useEffect(() => {
     const FetchSingleBlogData = async () => {
+      if (!slug) return;
       try {
         setLoading(true);
         const res = await api.get(
-          `${import.meta.env.VITE_BACKEND_URL}/blog/${id}`,
+          `${import.meta.env.VITE_BACKEND_URL}/blog/${slug}`,
         );
 
         setBlogs(res.data);
@@ -29,27 +30,28 @@ const DetailedBlog = () => {
           `${res?.data?.title || "Blog"} data fetched successfully`,
         );
       } catch (error) {
-        toast.error(
-          `Fetched to load ${res?.data?.title || "Blog"} data, try again.`,
-        );
+        toast.error("Failed to fetch blog data, try again.");
       } finally {
         setLoading(false);
       }
     };
     FetchSingleBlogData();
-  }, [id]);
+  }, [slug]);
 
   useEffect(() => {
     const addView = async () => {
+      if (!blogs?._id) return;
       try {
-        await api.post(`${import.meta.env.VITE_BACKEND_URL}/blog/${id}/view`);
+        await api.post(
+          `${import.meta.env.VITE_BACKEND_URL}/blog/${blogs._id}/view`,
+        );
       } catch (error) {
         toast.error("Something went wrong, try again later.");
       }
     };
 
     addView();
-  }, [id]);
+  }, [blogs]);
 
   const handleLike = async (e, blogId) => {
     e.preventDefault();
@@ -80,7 +82,7 @@ const DetailedBlog = () => {
     e.preventDefault();
     e.stopPropagation();
 
-    const url = `${window.location.origin}/blogs/${blog._id}`;
+    const url = `${window.location.origin}/blogs/${blog.slug}`;
 
     try {
       await navigator.clipboard.writeText(url);

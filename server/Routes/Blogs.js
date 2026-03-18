@@ -13,9 +13,9 @@ const router = express.Router();
 
 router.post("/add", addBlogs);
 router.get("/", getBlogs);
-router.get("/search", getSearch); 
-router.get("/:id", getSingleBlogData);
+router.get("/search", getSearch);
+router.get("/:slug", getSingleBlogData);
 router.post("/:id/like", authMiddleware, toggleLike);
 router.post("/:id/view", authMiddleware, views);
 
-export default router; 
+export default router;

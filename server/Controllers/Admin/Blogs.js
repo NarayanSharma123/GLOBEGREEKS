@@ -2,6 +2,27 @@ import Blogs from "../../Models/Blogs.js";
 import Like from "../../Models/Like.js";
 import View from "../../Models/View.js";
 
+const slugify = (title) => {
+  return title
+    .toLowerCase()
+    .trim()
+    .replace(/ /g, "-")
+    .replace(/[^\w-]+/g, "");
+};
+
+const generateUniqueSlug = async (title) => {
+  let baseSlug = slugify(title);
+  let slug = baseSlug;
+  let count = 1;
+
+  while (await Blogs.findOne({ slug })) {
+    slug = `${baseSlug}-${count}`;
+    count++;
+  }
+
+  return slug;
+};
+
 export const GetBlogsByAdmin = async (req, res) => {
   try {
     const blogs = await Blogs.find();
@@ -26,8 +47,11 @@ export const addBlogsByAdmin = async (req, res) => {
 
     const tagsArray = tags.split(",").map((tag) => tag.trim());
 
+    const slug = await generateUniqueSlug(title);
+
     const newBlog = new Blogs({
       title,
+      slug,
       img: imageUrl,
       content,
       tags: tagsArray,
@@ -38,7 +62,11 @@ export const addBlogsByAdmin = async (req, res) => {
 
     await newBlog.save();
 
-    res.status(200).json({ message: "New blog successfully added!" }, newBlog);
+    // res.status(200).json({ message: "New blog successfully added!" }, newBlog);
+    res.status(200).json({
+      message: "New blog successfully added!",
+      blog: newBlog,
+    });
   } catch (error) {
     res.status(500).json({ message: "Server Error" });
   }
