@@ -33,6 +33,11 @@ const Blogs = () => {
 
   const deleteBlogsByAdmin = async (id) => {
     try {
+      const confirmDeleteBlog = window.confirm(
+        "Are you sure you want to delete this blog?",
+      );
+      if (!confirmDeleteBlog) return;
+
       const res = await api.delete(
         `${import.meta.env.VITE_BACKEND_URL}/api/admin/blogs/delete/${id}`,
       );

@@ -114,68 +114,77 @@ const AddBlogs = () => {
   };
 
   const menus = [
-    // Core Tech
+    // 🚀 Trending / Important First
     { name: "Technology" },
     { name: "Artificial Intelligence" },
-    { name: "Machine Learning" },
-    { name: "Deep Learning" },
-    { name: "Generative AI" },
-    { name: "Robotics" },
-    { name: "Automation" },
-    { name: "Future Technology" },
     { name: "Startups" },
-    { name: "Internet" },
-    { name: "Software Development" },
-    { name: "Computer Hardware" },
-    { name: "Cyber Security" },
-    { name: "Data Privacy" },
-    { name: "Cloud Computing" },
-    { name: "Data Science" },
-    { name: "Data Analytics" },
-    { name: "Tech Innovation" },
+    { name: "Future Technology" },
     { name: "Tech Trends" },
+    { name: "Tech Innovation" },
 
-    // Development
+    // 📖 Stories (grouped together)
+    { name: "Inspiring Stories" },
+    { name: "Untold Stories" },
+    { name: "Case Studies" },
+    { name: "Stories" },
+
+    // 💻 Development (core skills)
     { name: "Web Development" },
-    { name: "DevOps" },
+    { name: "Software Development" },
     { name: "Software Engineering" },
-    { name: "Digital Transformation" },
-    { name: "IT Infrastructure" },
+    { name: "DevOps" },
     { name: "UI UX Design" },
-    { name: "Debugging" },
     { name: "Developer Tools" },
+    { name: "Debugging" },
 
-    // Programming Languages
-    { name: "HTML" },
-    { name: "CSS" },
+    // 🌐 Programming Languages
     { name: "JavaScript" },
-    { name: "TypeScript" },
     { name: "Python" },
     { name: "Java" },
+    { name: "TypeScript" },
     { name: "C Programming" },
+    { name: "HTML" },
+    { name: "CSS" },
 
-    // Frameworks
+    // ⚙️ Frameworks
     { name: "React.js" },
     { name: "Next.js" },
     { name: "Node.js" },
     { name: "Express.js" },
 
-    // Data / Database
+    // 🧠 Data & Cloud
+    { name: "Data Science" },
+    { name: "Data Analytics" },
+    { name: "Cloud Computing" },
     { name: "Databases" },
-    { name: "Computer Networking" },
-    { name: "Operating Systems" },
+
+    // 🔐 Security
+    { name: "Cyber Security" },
+    { name: "Data Privacy" },
+
+    // 🤖 Advanced Tech
+    { name: "Robotics" },
+    { name: "Automation" },
     { name: "Natural Language Processing" },
     { name: "Blockchain" },
     { name: "Crypto" },
-    { name: "Computer" },
     { name: "Emerging Technologies" },
 
-    // Other
+    // 🖥️ Systems
+    { name: "Computer Hardware" },
+    { name: "Computer Networking" },
+    { name: "Operating Systems" },
+    { name: "Computer" },
+    { name: "IT Infrastructure" },
+
+    // 🌍 General
+    { name: "Internet" },
+    { name: "Digital Transformation" },
+
+    // 📦 Others
     { name: "Open Source" },
     { name: "Linux" },
-    { name: "Stories" },
     { name: "Developer Tips" },
-
     { name: "Other" },
   ];
   // if (loading) return <Loading3 />;

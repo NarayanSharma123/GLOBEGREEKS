@@ -35,6 +35,11 @@ const Users = () => {
 
   const handleDeleteAccount = async (id) => {
     try {
+      const confirmDeleteAccount = window.confirm(
+        "Are you sure you want to delete this account?",
+      );
+      if (!confirmDeleteAccount) return;
+
       const res = await api.delete(
         `${import.meta.env.VITE_BACKEND_URL}/api/admin/user/delete/${id}`,
       );

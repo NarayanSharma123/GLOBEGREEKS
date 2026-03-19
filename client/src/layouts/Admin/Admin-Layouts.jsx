@@ -158,7 +158,13 @@ const AdminLayouts = () => {
         ${open ? "md:ml-64" : "ml-0"}
       `}
       >
-        <div className="bg-white dark:bg-gray-800 shadow-md rounded-lg min-h-[90vh]">
+        <div
+          className="bg-white dark:bg-gray-800 shadow-md rounded-lg 
+  min-h-[80vh] sm:min-h-[85vh] lg:min-h-[90vh] 
+  p-3 sm:p-4 lg:p-6 
+  mx-2 sm:mx-4 lg:mx-6 
+  overflow-hidden sm:overflow-auto"
+        >
           <Outlet />
         </div>
       </div>

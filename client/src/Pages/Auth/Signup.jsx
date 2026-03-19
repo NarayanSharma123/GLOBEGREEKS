@@ -131,21 +131,23 @@ const Signup = () => {
               required
             />
 
-            <input
-              type={show ? "text" : "password"}
-              name="password"
-              placeholder="Password"
-              className="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400 dark:bg-slate-900 dark:border-gray-600 dark:text-gray-100"
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-
-            <span
-              className="absolute right-11 bottom-37 text-xl transform -translate-y-1/2 text-indigo-400 cursor-pointer dark:text-indigo-300"
-              onClick={() => setShow(!show)}
-            >
-              {!show ? <FiEye /> : <FiEyeOff />}
-            </span>
+            <div className="w-full flex flex-col gap-5">
+              {" "}
+              <input
+                type={show ? "text" : "password"}
+                name="password"
+                placeholder="Password"
+                className="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-400 dark:bg-slate-900 dark:border-gray-600 dark:text-gray-100"
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+              <span
+                className="text-sm sm:text-lg transform -translate-y-1/2 text-indigo-400 cursor-pointer dark:text-indigo-300 ml-3"
+                onClick={() => setShow(!show)}
+              >
+                {!show ? "Show Password" : "Hide Password"}
+              </span>
+            </div>
 
             <button
               type="submit"

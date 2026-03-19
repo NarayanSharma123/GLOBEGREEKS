@@ -88,7 +88,7 @@ const Login = () => {
     }
   };
   return (
-    <div className="min-h-screen flex items-center justify-center pt-30 bg-gray-100 px-4 dark:bg-slate-950">
+    <div className="min-h-screen flex pb-20 items-center justify-center pt-30 bg-gray-100 px-4 dark:bg-slate-950">
       <div className="max-w-4xl w-full bg-white shadow-xl rounded-3xl grid lg:grid-cols-2 overflow-hidden dark:bg-slate-800">
         <div className="py-12 px-8 flex flex-col justify-center animate__animated animate__fadeInLeft">
           <h2 className="text-4xl font-bold text-gray-800 mb-4 dark:text-gray-100">
@@ -108,20 +108,22 @@ const Login = () => {
               onChange={(e) => setEmail(e.target.value)}
             />
 
-            <input
-              type={show ? "text" : "password"}
-              name="password"
-              placeholder="Password"
-              className="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 dark:bg-slate-900 dark:border-gray-600 dark:text-gray-100"
-              onChange={(e) => setPassword(e.target.value)}
-            />
-
-            <span
-              className="absolute right-11 bottom-37 text-xl transform -translate-y-1/2 text-indigo-400 cursor-pointer dark:text-indigo-300"
-              onClick={() => setShow(!show)}
-            >
-              {!show ? <FiEye /> : <FiEyeOff />}
-            </span>
+            <div className="w-full flex flex-col gap-5">
+              {" "}
+              <input
+                type={show ? "text" : "password"}
+                name="password"
+                placeholder="Password"
+                className="w-full px-5 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 dark:bg-slate-900 dark:border-gray-600 dark:text-gray-100"
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <span
+                className="text-sm sm:text-lg transform -translate-y-1/2 text-indigo-400 cursor-pointer dark:text-indigo-300 ml-3"
+                onClick={() => setShow(!show)}
+              >
+                {!show ? "Show Password" : "Hide Password"}
+              </span>
+            </div>
 
             <button
               type="submit"

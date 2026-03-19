@@ -27,10 +27,13 @@ const Dashboard = () => {
       </div>
 
       {/* 2️⃣ Analytics Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
         <UserGrowthChart />
         <UserDayGrowth />
-        <CatStates />
+
+        <div className="sm:col-span-2 lg:col-span-2">
+          <CatStates />
+        </div>
       </div>
 
       {/* 3️⃣ Recent Activity */}
