@@ -24,14 +24,16 @@ import TotalLikesAdminRoutes from "./Routes/Admin/TotalLikes.js";
 import TotalViewsAdminRoutes from "./Routes/Admin/TotalViews.js";
 
 // mongodb connect
-mongoose
-  .connect(process.env.DBURL)
-  .then(() => {
-    console.log("Mongodb Connected");
-  })
-  .catch((error) => {
-    console.log("Mongodb error:--", error);
-  });
+if (!mongoose.connection.readyState) {
+  mongoose
+    .connect(process.env.DBURL)
+    .then(() => {
+      console.log("Mongodb Connected");
+    })
+    .catch((error) => {
+      console.log("Mongodb error:--", error);
+    });
+}
 
 // Middlewares
 app.use(
