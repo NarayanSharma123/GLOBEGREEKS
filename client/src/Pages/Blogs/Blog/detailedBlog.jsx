@@ -72,6 +72,7 @@ const DetailedBlog = () => {
 
     try {
       await api.post(`${import.meta.env.VITE_BACKEND_URL}/blog/${blogId}/like`);
+      toast.success("Something went wrong, try again later.");
     } catch (error) {
       toast.error("Something went wrong, try again later.");
       setBlogs(previousState);
