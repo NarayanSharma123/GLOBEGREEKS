@@ -157,20 +157,18 @@ export const toggleLike = async (req, res) => {
 };
 
 // views
-
 export const views = async (req, res) => {
   try {
     const blogId = req.params.id;
-    const userId = req.user._id;
-
-    const blog = await Blogs.findById(blogId);
-
-    if (!blog) {
-      return res.status(404).json({ message: "Blog not found" });
-    }
+    const userId = req.user?._id || null;
+    const ipAddress = req.ip;
 
     try {
-      await View.create({ blogId, userId, ipAddress: req.ip });
+      await View.create({
+        blogId,
+        userId,
+        ipAddress,
+      });
 
       await Blogs.findByIdAndUpdate(blogId, {
         $inc: { viewsCount: 1 },
@@ -178,19 +176,18 @@ export const views = async (req, res) => {
 
       return res.status(200).json({
         message: "View counted",
-        isViewed: true,
       });
-    } catch (error) {
-      if (error.code === 11000) {
+    } catch (err) {
+      // duplicate view
+      if (err.code === 11000) {
         return res.status(200).json({
-          message: "Already viewed",
-          isViewed: false,
+          message: "View already counted",
         });
       }
-
-      throw error;
+      throw err;
     }
   } catch (error) {
+    console.log("VIEW ERROR 👉", error);
     return res.status(500).json({
       message: "View error",
       error: error.message,

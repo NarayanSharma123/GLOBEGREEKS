@@ -12,6 +12,7 @@ import Loading2 from "../../Loader/Loading2";
 
 const DetailedBlog = () => {
   const [blogs, setBlogs] = useState([]);
+  const [viewAdded, setViewAdded] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const { slug } = useParams();
@@ -40,18 +41,21 @@ const DetailedBlog = () => {
 
   useEffect(() => {
     const addView = async () => {
-      if (!blogs?._id) return;
+      if (!blogs?._id || viewAdded) return;
+
       try {
         await api.post(
           `${import.meta.env.VITE_BACKEND_URL}/blog/${blogs._id}/view`,
         );
+        setViewAdded(true);
       } catch (error) {
+        console.log("view error", error);
         toast.error("Something went wrong, try again later.");
       }
     };
 
     addView();
-  }, [blogs]);
+  }, [blogs._id, viewAdded]);
 
   const handleLike = async (e, blogId) => {
     e.preventDefault();
@@ -72,8 +76,9 @@ const DetailedBlog = () => {
 
     try {
       await api.post(`${import.meta.env.VITE_BACKEND_URL}/blog/${blogId}/like`);
-      toast.success("Something went wrong, try again later.");
+      // toast.success("Something went wrong, try again later.");
     } catch (error) {
+      console.log("like error", error);
       toast.error("Something went wrong, try again later.");
       setBlogs(previousState);
     }
