@@ -15,8 +15,6 @@ const PopulerBlogs = () => {
   const [populerBlogs, setPopulerBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const isLoggedIn = Boolean(localStorage.getItem("jwt"));
-
   useEffect(() => {
     const fetchBlogs = async () => {
       setLoading(true);
@@ -113,14 +111,7 @@ dark:text-gray-100 dark:bg-white/10 dark:shadow-md"
               .slice(0, 9)
               .map((blog) => {
                 return (
-                  <Link
-                    to={
-                      isLoggedIn && blog?.slug
-                        ? `/blogs/${blog.slug}`
-                        : "/user/login"
-                    }
-                    key={blog._id}
-                  >
+                  <Link to={blog?.slug && `/blogs/${blog.slug}`} key={blog._id}>
                     <div className="sm:w-[300px] w-[270px] md:w-[350px] mb-2 bg-white dark:bg-[#1E293B] rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
                       {/* Image */}
                       <div className="w-full overflow-hidden relative">

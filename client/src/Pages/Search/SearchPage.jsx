@@ -14,8 +14,6 @@ const SearchPage = () => {
   const [blogList, setBlogList] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  const isLoggedIn = Boolean(localStorage.getItem("jwt"));
-
   const query = new URLSearchParams(location.search).get("query");
 
   useEffect(() => {
@@ -113,11 +111,7 @@ const SearchPage = () => {
       <div className="w-full flex flex-col sm:flex-row flex-wrap sm:justify-evenly gap-7 items-center">
         {blogList.map((blog, idx) => (
           <React.Fragment key={blog._id}>
-            <Link
-              to={
-                isLoggedIn && blog?.slug ? `/blogs/${blog.slug}` : "/user/login"
-              }
-            >
+            <Link to={blog?.slug && `/blogs/${blog.slug}`}>
               <div className="sm:w-[300px] w-[270px] md:w-[350px] mb-2 bg-white dark:bg-[#1E293B] rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
                 <div className="w-full overflow-hidden relative">
                   <img

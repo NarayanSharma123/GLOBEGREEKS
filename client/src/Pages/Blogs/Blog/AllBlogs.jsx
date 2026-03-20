@@ -149,13 +149,7 @@ const AllBlogs = ({ blogs, category }) => {
                     </span>
                   </div>
 
-                  <Link
-                    to={
-                      isLoggedIn && blog?.slug
-                        ? `/blogs/${blog.slug}`
-                        : "/user/login"
-                    }
-                  >
+                  <Link to={blog?.slug && `/blogs/${blog.slug}`}>
                     <button
                       className="text-blue-600 hover:text-blue-800 
 dark:text-blue-400 dark:hover:text-blue-300 
