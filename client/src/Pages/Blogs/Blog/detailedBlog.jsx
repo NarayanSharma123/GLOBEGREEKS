@@ -194,7 +194,7 @@ const DetailedBlog = () => {
       <div className="max-w-4xl mx-auto px-4 mt-12">
         <AdContainer />
       </div>
-      <br />
+      <br /> 
     </div>
   );
 };

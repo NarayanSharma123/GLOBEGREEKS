@@ -128,6 +128,8 @@ const AllBlogs = ({ blogs, category }) => {
                       onClick={(e) => {
                         if (isLoggedIn) {
                           handleLike(e, blog._id);
+                        } else {
+                          navigate("/user/login");
                         }
                       }}
                     >
