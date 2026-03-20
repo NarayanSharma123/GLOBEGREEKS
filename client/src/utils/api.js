@@ -1,7 +1,6 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://localhost:5000",
   baseURL: `${import.meta.env.VITE_BACKEND_URL}`,
 });
 
@@ -20,7 +19,10 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response && error.response.status === 401) {
+    const isAuthRoute =
+      error.config.url.includes("/like") || error.config.url.includes("/view");
+
+    if (error.response && error.response.status === 401 && !isAuthRoute) {
       localStorage.removeItem("jwt");
       window.location.href = "/user/login";
     }
