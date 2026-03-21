@@ -26,10 +26,10 @@ const Contact = () => {
                 Email
               </h3>
               <a
-                href="mailto:yourname@gmail.com"
+                href="mailto:narayansharma2201@gmail.com"
                 className="text-2xl font-semibold text-gray-900 dark:text-gray-100 hover:text-blue-600 transition"
               >
-                yourname@gmail.com
+                narayansharma2201@gmail.com
               </a>
             </div>
 
@@ -90,12 +90,12 @@ const Contact = () => {
               </a>
 
               <a
-                href="https://www.youtube.com/@RiseAfterFailure-01"
+                href="https://www.instagram.com/riseafterfailure01/"
                 target="__blank"
                 className="flex items-center justify-between px-6 py-4 bg-white dark:bg-[#0F172A] rounded-xl border border-gray-200 dark:border-gray-700 hover:shadow-md transition group"
               >
                 <span className="font-medium text-gray-800 dark:text-gray-200 group-hover:text-blue-600">
-                  YouTube
+                  Instagram
                 </span>
                 <span className="text-gray-400 group-hover:text-blue-600">
                   →
