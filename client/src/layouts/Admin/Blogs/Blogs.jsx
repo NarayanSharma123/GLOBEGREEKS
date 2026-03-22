@@ -137,22 +137,19 @@ const Blogs = () => {
                 </div>
 
                 {/* Tags */}
-                <div className="p-4 border-r border-gray-200 flex dark:border-gray-700 min-w-0">
+                <div className="p-4 border-r border-gray-200 dark:border-gray-700 min-w-0">
                   <div className="flex flex-wrap gap-2">
                     {tagArray.length > 0 ? (
                       [...tagArray].slice(0, 3).map((tag, i) => (
-                        <>
-                          <span
-                            key={i}
-                            className="px-2 py-1 text-xs 
+                        <span
+                          key={i}
+                          className="px-2 py-1 text-xs 
                         bg-gray-200 dark:bg-gray-700 
                         text-gray-700 dark:text-gray-200 
                         rounded-md"
-                          >
-                            #{tag}
-                          </span>
-                          <span>...</span>
-                        </>
+                        >
+                          #{tag}
+                        </span>
                       ))
                     ) : (
                       <span className="text-xs text-gray-400 dark:text-gray-500">
