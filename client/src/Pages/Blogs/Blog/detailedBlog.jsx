@@ -15,6 +15,8 @@ const DetailedBlog = () => {
   const [viewAdded, setViewAdded] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  const isLoggedIn = Boolean(localStorage.getItem("jwt"));
+
   const { slug } = useParams();
 
   useEffect(() => {
@@ -118,6 +120,10 @@ const DetailedBlog = () => {
     ?.split("\r\n\r\n")
     .map((para) => para.trim());
 
+  const totalparagraph = paragraphs?.length || 0;
+  const limit = isLoggedIn ? totalparagraph : Math.ceil(totalparagraph * 0.55);
+  const limitParas = paragraphs?.slice(0, limit);
+
   return (
     <div className="pt-32 bg-white dark:bg-[#020617] min-h-screen">
       <div className="max-w-5xl mx-auto px-4">
@@ -166,11 +172,20 @@ const DetailedBlog = () => {
         </div>
       </div>
 
-      <div className="max-w-3xl mx-auto px-4 mt-10 text-gray-700 dark:text-gray-400 leading-8 text-lg whitespace-pre-line wrap-break-word">
-        {paragraphs?.map((para, index) => {
+      <div className="relative max-w-3xl mx-auto px-4 mt-10 text-gray-700 dark:text-gray-400 leading-8 text-lg whitespace-pre-line break-words">
+        {limitParas?.map((para, index) => {
+          const isLast = index === limitParas.length - 1;
+
           return (
             <React.Fragment key={index}>
-              <p className="mb-6 text-justify">{para}</p>
+              <p
+                className={`mb-6 text-justify ${
+                  !isLoggedIn && isLast ? "blur-sm select-none" : ""
+                }`}
+              >
+                {para}
+              </p>
+
               {(index + 1) % 5 === 0 && (
                 <div className="my-10">
                   <AdContainer />
@@ -179,10 +194,44 @@ const DetailedBlog = () => {
             </React.Fragment>
           );
         })}
+
+        {/* 🔒 Overlay for guest users */}
+        {!isLoggedIn && (
+          <div
+            className="absolute bottom-0 left-0 w-full h-44 
+    bg-gradient-to-t 
+    from-white via-white/95 to-white/80
+    dark:from-gray-950 dark:via-gray-900/95 dark:to-gray-900/80
+    flex flex-col items-center justify-end pb-6 px-4 text-center
+    z-10"
+          >
+            <p className="text-gray-900 dark:text-white font-semibold mb-2 text-lg tracking-tight">
+              🔒 Unlock the full article
+            </p>
+
+            <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 max-w-xs leading-relaxed">
+              You're viewing a preview. Log in to continue reading without
+              limits.
+            </p>
+
+            <button
+              onClick={() => (window.location.href = "/user/login")}
+              className="cursor-pointer bg-gradient-to-r from-blue-600 to-indigo-600 
+        hover:from-blue-700 hover:to-indigo-700
+        text-white px-6 py-2.5 rounded-full font-medium 
+        shadow-md hover:shadow-lg 
+        transition-all duration-300"
+            >
+              Continue Reading →
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Tags */}
-      <div className="max-w-3xl mx-auto px-4 mt-12">
+      <div
+        className={`max-w-3xl mx-auto px-4 ${!isLoggedIn ? "mt-40" : "mt-12"}`}
+      >
         <h3 className="font-semibold text-lg dark:text-gray-200 mb-4">Tags</h3>
         <div className="flex flex-wrap gap-3">
           {blogs.tags?.map((tag, index) => (

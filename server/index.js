@@ -64,6 +64,9 @@ app.use("/api/admin", TotalViewsAdminRoutes);
 app.get("/", (req, res) => {
   res.send("GlobeGreeks App successfully running on the server");
 });
+
+app.set("trust proxy", true);
+
 // Port
 const PORT = process.env.PORT || 8000;
 // server start

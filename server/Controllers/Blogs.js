@@ -161,7 +161,9 @@ export const views = async (req, res) => {
   try {
     const blogId = req.params.id;
     const userId = req.user?._id || null;
-    const ipAddress = req.ip;
+    const ipAddress =
+      req.headers["x-forwarded-for"]?.split(",")[0] || req.socket.remoteAddress;
+    console.log("USER 👉", req.user);
 
     try {
       await View.create({
