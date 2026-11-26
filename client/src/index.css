@@ -18,4 +18,34 @@
     background-color 0.4s ease,
     color 0.4s ease,
     border-color 0.4s ease;
+  scrollbar-width: thin;
+  scrollbar-color: #ff6b00 #121212;
+}
+
+/* GLOBEGREEKS - Custom Scrollbar */
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121212;
+  border-left: 1px solid #252525;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff8c42 0%, #ff6b00 100%);
+  border: 3px solid #121212;
+  border-radius: 20px;
+  min-height: 40px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ffa45f 0%, #ff8c42 100%);
+}
+
+::-webkit-scrollbar-corner {
+  background: #121212;
 }

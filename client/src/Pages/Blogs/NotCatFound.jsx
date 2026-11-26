@@ -1,44 +1,59 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { FiAlertCircle, FiRefreshCw, FiBookOpen } from "react-icons/fi";
 
 const NotCatFound = () => {
   return (
-    <div className="h-[500px] flex flex-col items-center justify-center bg-[#FFC0C7] px-6 dark:bg-[#3b1f24]">
+    <div className="flex min-h-[500px] flex-col items-center justify-center bg-[#121212] px-5 py-12">
       {/* Icon */}
-      <div className="bg-white p-2 rounded-full shadow-md mb-5 dark:bg-slate-800">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-15 w-15 text-rose-500 dark:text-rose-400"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth={1.8}
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M12 8v4m0 4h.01M21 12A9 9 0 1112 3a9 9 0 019 9z"
-          />
-        </svg>
+      <div className="relative mb-6 flex h-24 w-24 items-center justify-center rounded-full border border-[#FF6B00]/20 bg-[#1E1E1E]">
+        <div className="absolute inset-2 rounded-full border border-dashed border-[#FF6B00]/30" />
+
+        <FiAlertCircle className="text-5xl text-[#FF6B00]" />
       </div>
 
+      {/* Label */}
+      <span className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-[#FF8C42]">
+        Category Empty
+      </span>
+
       {/* Heading */}
-      <h2 className="text-2xl font-semibold text-gray-800 mb-2 dark:text-gray-100">
+      <h2 className="mb-3 text-center text-2xl font-bold text-[#F5F5F5] sm:text-3xl">
         No Blogs Found
       </h2>
 
       {/* Description */}
-      <p className="text-gray-700 text-center max-w-md mb-6 dark:text-gray-300">
-        This category doesn’t have any blogs right now. Please try another
-        category.
+      <p className="mb-8 max-w-md text-center text-sm leading-7 text-[#B3B3B3] sm:text-base">
+        This category doesn't have any blogs right now. Explore another category
+        or come back later to discover new stories.
       </p>
 
-      {/* Button */}
-      <button
-        onClick={() => window.location.reload()}
-        className="px-6 py-2 cursor-pointer bg-rose-500 text-white rounded-md hover:bg-rose-600 transition duration-300 dark:bg-rose-600 dark:hover:bg-rose-500"
-      >
-        Refresh
-      </button>
+      {/* Buttons */}
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <Link
+          to="/blogs"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FF6B00] px-6 py-3 text-sm font-bold text-[#121212] transition duration-300 hover:bg-[#FF8C42] active:scale-95"
+        >
+          <FiBookOpen size={18} />
+          Explore Blogs
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#303030] bg-[#1E1E1E] px-6 py-3 text-sm font-semibold text-[#F5F5F5] transition duration-300 hover:border-[#FF6B00]/50 hover:bg-[#252525] hover:text-[#FF8C42]"
+        >
+          <FiRefreshCw size={17} />
+          Refresh Page
+        </button>
+      </div>
+
+      {/* Footer */}
+      <div className="mt-12 flex items-center justify-center gap-3 text-xs text-[#858585]">
+        <span className="h-px w-8 bg-[#303030]" />
+        <span>Discover more with GLOBEGREEKS</span>
+        <span className="h-px w-8 bg-[#303030]" />
+      </div>
     </div>
   );
 };

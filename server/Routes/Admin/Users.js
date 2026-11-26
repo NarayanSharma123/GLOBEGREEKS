@@ -2,6 +2,7 @@ import express from "express";
 import {
   deleteAccount,
   GetUserDataByAdmin,
+  SearchUserByAdmin,
   UpdateUserDataByAdmin,
   UserGrowthChart,
   UserGrowthChartbyDay,
@@ -12,6 +13,8 @@ import { adminMiddleware } from "../../middleware/adminMiddleware.js";
 const router = express.Router();
 
 router.get("/users", authMiddleware, adminMiddleware, GetUserDataByAdmin);
+router.get("/search", authMiddleware, adminMiddleware, SearchUserByAdmin);
+
 router.get(
   "/users/growth-chart/day",
   authMiddleware,

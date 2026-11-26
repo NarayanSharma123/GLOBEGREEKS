@@ -14,14 +14,19 @@ import UsersRoutes from "./Routes/Users.js";
 import PrivacyRoutes from "./Routes/Privacy.js";
 import TermsRoutes from "./Routes/Terms.js";
 import HelpRoutes from "./Routes/Help.js";
+import CommentRoutes from "./Routes/Comments.js";
+import CategoriesRoutes from "./Routes/Category.js";
 
 import UserAdminRoutes from "./Routes/Admin/Users.js";
 import BlogsAdminRoutes from "./Routes/Admin/Blogs.js";
 import PrivacyAdminRoutes from "./Routes/Admin/Privacy.js";
 import TermsAdminRoutes from "./Routes/Admin/Terms.js";
 import HelpAdminRoutes from "./Routes/Admin/Help.js";
+import MediaAdminRoutes from "./Routes/Admin/Media.js";
+import CategoryAdminRoutes from "./Routes/Admin/Category.js";
 import TotalLikesAdminRoutes from "./Routes/Admin/TotalLikes.js";
 import TotalViewsAdminRoutes from "./Routes/Admin/TotalViews.js";
+import SEOSettingsRoutes from "./Routes/Admin/SEOSettings.js";
 
 // mongodb connect
 if (!mongoose.connection.readyState) {
@@ -50,7 +55,9 @@ app.use("/blog", BlogRoutes);
 app.use("/api/users", UsersRoutes);
 app.use("/api", PrivacyRoutes);
 app.use("/api", TermsRoutes);
+app.use("/api/categories", CategoriesRoutes);
 app.use("/api", HelpRoutes);
+app.use("/api/comments", CommentRoutes);
 
 // Admin Routes
 app.use("/api/admin", UserAdminRoutes);
@@ -58,6 +65,9 @@ app.use("/api/admin/blogs", BlogsAdminRoutes);
 app.use("/api/admin/privacy", PrivacyAdminRoutes);
 app.use("/api/admin/terms", TermsAdminRoutes);
 app.use("/api/admin/help", HelpAdminRoutes);
+app.use("/api/admin", MediaAdminRoutes);
+app.use("/api/admin/categories", CategoryAdminRoutes);
+app.use("/api/admin/seo", SEOSettingsRoutes);
 app.use("/api/admin", TotalLikesAdminRoutes);
 app.use("/api/admin", TotalViewsAdminRoutes);
 

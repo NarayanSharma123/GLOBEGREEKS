@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import api from "../../../utils/api";
 import { toast } from "react-toastify";
-import Loading3 from "../../../Pages/Loader/Loading3";
+import BtnLoader from "../../../Pages/Loader/BtnLoader";
+import { useNavigate } from "react-router-dom";
 
 const AddPrivacy = () => {
   const [privacyData, setPrivacyData] = useState({
@@ -19,12 +20,34 @@ const AddPrivacy = () => {
   const [loading, setLoading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleAddPrivacyPolicy = async (e) => {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const res = await api.get(
+          `${import.meta.env.VITE_BACKEND_URL}/api/admin/privacy/all`,
+        );
+        setPrivacyData(res.data.policy);
+        toast.success("Fetch Privacy Data");
+        console.log("Fetch Privacy Data", res.data.policy);
+      } catch (error) {
+        toast.error("Fetch Privacy Data Error, Try again.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  const handleSubmitPrivacyPolicy = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
     setLoading(true);
     try {
-      const res = await api.post(
+      await api.post(
         `${import.meta.env.VITE_BACKEND_URL}/api/admin/privacy/add`,
         privacyData,
       );
@@ -41,6 +64,7 @@ const AddPrivacy = () => {
         ],
       });
       toast.success("Privacy Policy Added Successfully!");
+      navigate("/admin/privacy");
     } catch (error) {
       toast.error("Error Add Privacy Data, Try again.");
     } finally {
@@ -86,15 +110,20 @@ const AddPrivacy = () => {
   };
 
   return (
-    <div className="max-w-3xl mx-auto p-6 bg-white dark:bg-gray-800 rounded-lg shadow-lg">
-      <h1 className="text-2xl font-bold mb-6 text-gray-800 dark:text-gray-100">
-        Add Privacy Policy
-      </h1>
+    <div className="w-full max-w-4xl mx-auto">
+      <div className="mb-7">
+        <h1 className="text-2xl sm:text-3xl font-bold text-white">
+          Privacy Policy Management
+        </h1>
+        <p className="text-sm text-[#888888] mt-2">
+          Create, manage and maintain your website's privacy policy.
+        </p>
+      </div>
 
-      <form onSubmit={handleAddPrivacyPolicy}>
-        {/* Title & Description */}
-        <div className="mb-4">
-          <label className="block font-medium mb-1 text-gray-700 dark:text-gray-200">
+      <form onSubmit={handleSubmitPrivacyPolicy} className="space-y-6">
+        {/* Title */}
+        <div>
+          <label className="block text-sm font-medium text-gray-200 mb-2">
             Title
           </label>
           <input
@@ -102,41 +131,69 @@ const AddPrivacy = () => {
             name="title"
             value={privacyData.title}
             onChange={handleChange}
-            className="w-full border border-gray-300 dark:border-gray-600 p-2 rounded bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100"
+            placeholder="Enter privacy policy title"
+            className="w-full bg-[#101010] border border-[#303030] text-white placeholder:text-[#666666] px-4 py-3 rounded-lg outline-none transition-all duration-300 focus:border-[#FF8C42] focus:ring-1 focus:ring-[#FF8C42]/30"
           />
         </div>
 
-        <div className="mb-4">
-          <label className="block font-medium mb-1 text-gray-700 dark:text-gray-200">
+        {/* Description */}
+        <div>
+          <label className="block text-sm font-medium text-gray-200 mb-2">
             Description
           </label>
           <textarea
             name="description"
             value={privacyData.description}
             onChange={handleChange}
-            className="w-full border border-gray-300 dark:border-gray-600 p-2 rounded bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100"
+            rows={4}
+            placeholder="Write a short description..."
+            className="w-full bg-[#101010] border border-[#303030] text-white placeholder:text-[#666666] px-4 py-3 rounded-lg outline-none resize-y transition-all duration-300 focus:border-[#FF8C42] focus:ring-1 focus:ring-[#FF8C42]/30"
           />
         </div>
 
-        {/* Rules */}
-        <h2 className="text-xl font-semibold mb-2 text-gray-800 dark:text-gray-100">
-          Rules
-        </h2>
+        {/* Rules Header */}
+        <div className="flex items-center justify-between gap-3 border-b border-[#303030] pb-3">
+          <div>
+            <h2 className="text-xl font-semibold text-white">Privacy Rules</h2>
+            <p className="text-xs text-[#777777] mt-1">
+              Add the rules and conditions for your privacy policy.
+            </p>
+          </div>
 
+          <span className="shrink-0 text-sm font-medium text-[#FF8C42] bg-[#FF8C42]/10 px-3 py-1.5 rounded-lg">
+            {privacyData.rules.length} Rules
+          </span>
+        </div>
+
+        {/* Rules */}
         {privacyData.rules.map((rule, index) => (
           <div
             key={index}
-            className="border border-gray-200 dark:border-gray-700 p-4 mb-4 rounded relative bg-gray-50 dark:bg-gray-700"
+            className="relative border border-[#303030] bg-[#101010] rounded-xl p-4 sm:p-5 space-y-4 transition-all duration-300 hover:border-[#FF8C42]/40"
           >
-            <span
-              className="absolute top-2 right-2 text-red-500 dark:text-red-400 cursor-pointer"
-              onClick={() => removeRule(index)}
-            >
-              Remove
-            </span>
+            <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#252525]">
+              <div className="flex items-center gap-3">
+                <span className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#FF8C42]/10 text-[#FF8C42] font-bold text-sm">
+                  {rule.ruleNumber}
+                </span>
 
-            <div className="mb-2">
-              <label className="block font-medium mb-1 text-gray-700 dark:text-gray-200">
+                <h3 className="text-white font-semibold">
+                  Rule {rule.ruleNumber}
+                </h3>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => removeRule(index)}
+                className="text-xs font-medium text-red-400 hover:text-red-300 hover:bg-red-500/10 px-3 py-2 rounded-lg transition-all duration-200 cursor-pointer"
+              >
+                Remove
+              </button>
+            </div>
+
+            {/* Rule Number */}
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">
                 Rule Number
               </label>
               <input
@@ -144,12 +201,13 @@ const AddPrivacy = () => {
                 name="ruleNumber"
                 value={rule.ruleNumber}
                 readOnly
-                className="w-full border border-gray-300 dark:border-gray-600 p-2 rounded bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-200"
+                className="w-full bg-[#181818] border border-[#303030] text-[#888888] px-4 py-3 rounded-lg outline-none cursor-not-allowed"
               />
             </div>
 
-            <div className="mb-2">
-              <label className="block font-medium mb-1 text-gray-700 dark:text-gray-200">
+            {/* Rule Title */}
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">
                 Rule Title
               </label>
               <input
@@ -157,42 +215,48 @@ const AddPrivacy = () => {
                 name="title"
                 value={rule.title}
                 onChange={(e) => handleRuleChange(index, e)}
-                className="w-full border border-gray-300 dark:border-gray-600 p-2 rounded bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100"
+                placeholder="Enter rule title"
+                className="w-full bg-[#181818] border border-[#303030] text-white placeholder:text-[#666666] px-4 py-3 rounded-lg outline-none transition-all duration-300 focus:border-[#FF8C42] focus:ring-1 focus:ring-[#FF8C42]/30"
               />
             </div>
 
-            <div className="mb-2">
-              <label className="block font-medium mb-1 text-gray-700 dark:text-gray-200">
+            {/* Rule Content */}
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">
                 Rule Content
               </label>
               <textarea
                 name="content"
                 value={rule.content}
                 onChange={(e) => handleRuleChange(index, e)}
-                className="w-full border border-gray-300 dark:border-gray-600 p-2 rounded bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100"
+                rows={4}
+                placeholder="Write rule details..."
+                className="w-full bg-[#181818] border border-[#303030] text-white placeholder:text-[#666666] px-4 py-3 rounded-lg outline-none resize-y transition-all duration-300 focus:border-[#FF8C42] focus:ring-1 focus:ring-[#FF8C42]/30"
               />
             </div>
           </div>
         ))}
 
+        {/* Add Rule */}
         <button
           type="button"
           onClick={addRule}
-          className="px-4 py-2 cursor-pointer bg-blue-600 text-white rounded hover:bg-blue-700"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-dashed border-[#FF8C42]/50 text-[#FF8C42] hover:bg-[#FF8C42]/10 hover:border-[#FF8C42] transition-all duration-300 cursor-pointer font-medium text-sm"
         >
-          Add Rule
+          <span className="text-lg leading-none">+</span>
+          Add Another Rule
         </button>
 
-        <br />
-        <br />
-
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="inline-flex items-center justify-center bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700 dark:bg-green-500 dark:hover:bg-green-400 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
-        >
-          {isSubmitting ? <Loading3 /> : "Add Privacy Policy"}
-        </button>
+        {/* Submit */}
+        <div className="pt-5 border-t border-[#303030]">
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="inline-flex items-center justify-center gap-2 min-w-44 px-7 py-3 rounded-lg bg-gradient-to-r from-[#FF8C42] to-[#FF6B00] text-white font-semibold text-sm hover:shadow-lg hover:shadow-orange-500/20 hover:brightness-110 active:scale-[0.98] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+          >
+            {isSubmitting ? <BtnLoader /> : "Save Privacy Policy"}
+          </button>
+        </div>
       </form>
     </div>
   );

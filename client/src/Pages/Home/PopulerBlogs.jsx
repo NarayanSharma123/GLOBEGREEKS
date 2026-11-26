@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import api from "../../utils/api";
-import { FaEye, FaArrowRight, FaHeart, FaCrown } from "react-icons/fa";
+import { FaEye, FaArrowRight, FaHeart, FaCrown, FaUser } from "react-icons/fa";
 import { BiLike, BiSolidLike } from "react-icons/bi";
 import { MdModeComment } from "react-icons/md";
 import { Link } from "react-router-dom";
@@ -9,200 +9,156 @@ import { FaShareNodes } from "react-icons/fa6";
 
 import Loader from "react-js-loader";
 import { toast } from "react-toastify";
-import Loading2 from "../Loader/Loading2";
+import Loading2 from "../Loader/MainLoader";
+import { FiArrowUp } from "react-icons/fi";
 
-const PopulerBlogs = () => {
-  const [populerBlogs, setPopulerBlogs] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchBlogs = async () => {
-      setLoading(true);
-      try {
-        const res = await api.get(`${import.meta.env.VITE_BACKEND_URL}/blog`);
-
-        setPopulerBlogs(res.data.populerBlogs);
-        toast.success("Successfully Fetched Popular Blogs Data.");
-      } catch (error) {
-        toast.error(
-          "Failed to load Popular Blogs Data, page refresh and try again",
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchBlogs();
-  }, []);
-
-  const handleLike = async (e, blogId) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    const token = localStorage.getItem("jwt");
-
-    const previousState = [...populerBlogs];
-
-    const updatedBlogs = populerBlogs.map((blog) =>
-      blog._id === blogId
-        ? {
-            ...blog,
-            likesCount: blog.isLiked
-              ? blog.likesCount - 1
-              : blog.likesCount + 1,
-            isLiked: !blog.isLiked,
-          }
-        : blog,
-    );
-
-    setPopulerBlogs(updatedBlogs);
-
-    try {
-      await api.post(`${import.meta.env.VITE_BACKEND_URL}/blog/${blogId}/like`);
-    } catch (error) {
-      toast.error("Something went wrong, try again later.");
-      setPopulerBlogs(previousState);
-    }
-  };
-
-  const handleShare = async (e, blog) => {
-    e.preventDefault();
-    e.stopPropagation();
-
-    const url = `${window.location.origin}/blogs/${blog.slug}`;
-
-    try {
-      // copy link
-      await navigator.clipboard.writeText(url);
-
-      if (navigator.share) {
-        await navigator.share({
-          title: blog.title,
-          text: blog.content.substring(0, 80),
-          url: url,
-        });
-      } else {
-        toast.success("Link copied to clipboard!");
-      }
-    } catch (error) {
-      toast.error("Something went wrong, try again later.");
-    }
-  };
-
+const PopulerBlogs = ({
+  handleShare,
+  handleLike,
+  populerBlogs,
+  formatCount,
+}) => {
   return (
-    <div className="w-full pt-12 pb-16 bg-[#96D4D4] dark:bg-[#1F3A3A]">
-      {/* Section Title */}
-      <div className="flex justify-center mb-8">
-        <h1
-          className="inline-block font-bold text-3xl text-gray-900 
-px-6 py-2 rounded-xl bg-white/40 backdrop-blur-sm shadow-sm
+    <section className="w-full bg-[#121212] text-[#F5F5F5]">
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Section Heading */}
+        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#FF8C42]">
+              <FaCrown />
+              Loved by Readers
+            </div>
 
-dark:text-gray-100 dark:bg-white/10 dark:shadow-md"
-        >
-          Readers’ Choice
-        </h1>
-      </div>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              Readers’ <span className="text-[#FF6B00]">Choice</span>
+            </h2>
 
-      {/* Single Compact Premium Card */}
-      <div className="w-full flex flex-col sm:flex-row flex-wrap sm:justify-evenly gap-7 items-center">
-        {!loading ? (
-          <>
+            <p className="mt-2 max-w-xl text-sm leading-6 text-[#B3B3B3] sm:text-base">
+              Stories readers love, like, and keep coming back to.
+            </p>
+          </div>
+
+          <Link
+            to="/blogs"
+            className="inline-flex w-fit items-center gap-2 rounded-lg border border-[#303030] px-4 py-2.5 text-sm font-semibold text-[#F5F5F5] transition hover:border-[#FF6B00] hover:text-[#FF8C42]"
+          >
+            Explore all blogs
+            <FiArrowUp className="text-lg" />
+          </Link>
+        </div>
+
+        {/* Blog Cards */}
+        <>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[...populerBlogs]
-              .sort((a, b) => b.likesCount - a.likesCount)
-              .slice(0, 9)
-              .map((blog) => {
-                return (
-                  <Link to={blog?.slug && `/blogs/${blog.slug}`} key={blog._id}>
-                    <div className="sm:w-[300px] w-[270px] md:w-[350px] mb-2 bg-white dark:bg-[#1E293B] rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
-                      {/* Image */}
-                      <div className="w-full overflow-hidden relative">
-                        <img
-                          src={blog.img}
-                          alt={blog.title}
-                          className="w-full h-auto max-h-60 object-contain hover:scale-105 transition duration-300"
-                        />
+              .sort((a, b) => (b.likesCount || 0) - (a.likesCount || 0))
+              .slice(0, 6)
+              .map((blog) => (
+                <article
+                  key={blog._id}
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#303030] bg-[#1E1E1E] transition duration-300 hover:-translate-y-1 hover:border-[#FF6B00]/60 hover:shadow-[0_12px_35px_rgba(255,107,0,0.08)]"
+                >
+                  {/* Image */}
+                  <Link
+                    to={blog?.slug ? `/blogs/${blog.slug}` : "/blogs"}
+                    className="relative block h-52 overflow-hidden bg-[#252525]"
+                  >
+                    <img
+                      src={blog.img}
+                      alt={blog.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
 
-                        {/* Popular Badge */}
-                        <div
-                          className="absolute top-3 left-3 inline-flex items-center gap-2
-      bg-neutral-900 text-yellow-400 border border-yellow-400
-      dark:bg-yellow-900/40 dark:text-yellow-300 dark:border-yellow-500
-      px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide"
-                        >
-                          <FaCrown />
-                          Popular
-                        </div>
-                      </div>
+                    {/* Image Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/10" />
 
-                      {/* Content */}
-                      <div className="p-4">
-                        {/* Category + Date */}
-                        <div className="flex justify-between items-center text-[11px] text-gray-900 dark:text-gray-100">
-                          <span className="bg-blue-50 text-blue-600 dark:bg-blue-900/40 dark:text-blue-300 px-2 py-1 rounded-md font-medium">
-                            {blog.category}
-                          </span>
-                          <span>
-                            {" "}
-                            {new Date(blog.createdAt).toLocaleDateString(
-                              "en-IN",
-                            )}
-                          </span>
-                        </div>
-
-                        {/* Title */}
-                        <h2 className="mt-3 text-base font-semibold text-gray-900 dark:text-gray-100 leading-snug">
-                          {blog.title}
-                        </h2>
-
-                        {/* Description */}
-                        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 line-clamp-2">
-                          {blog.content}
-                        </p>
-
-                        {/* Stats */}
-                        <div className="mt-4 flex flex-col text-[15px] text-gray-500 dark:text-gray-300">
-                          <div className="flex w-full justify-between">
-                            {/* Views */}
-                            <span className="flex items-center gap-1">
-                              <FaEye /> {blog.viewsCount}
-                            </span>
-
-                            {/* Like */}
-                            <span
-                              className="flex items-center gap-1 cursor-pointer"
-                              onClick={(e) => handleLike(e, blog._id)}
-                            >
-                              <FaHeart
-                                className={
-                                  blog.isLiked
-                                    ? "text-red-500"
-                                    : "text-gray-400"
-                                }
-                              />
-                              {blog.likesCount}
-                            </span>
-
-                            <span
-                              className="flex items-center gap-1 cursor-pointer"
-                              onClick={(e) => handleShare(e, blog)}
-                            >
-                              <FaShareNodes />
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
+                    {/* Category */}
+                    <span className="absolute top-3 left-3 rounded-md bg-[#FF6B00] px-2.5 py-1 text-xs font-semibold text-[#121212]">
+                      {blog.category}
+                    </span>
                   </Link>
-                );
-              })}
+
+                  {/* Content */}
+                  <div className="flex flex-1 flex-col p-4 sm:p-5">
+                    {/* Date */}
+                    <p className="text-xs text-[#858585]">
+                      {new Date(blog.createdAt).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      })}
+                    </p>
+
+                    {/* Title */}
+                    <Link
+                      to={blog?.slug ? `/blogs/${blog.slug}` : "/blogs"}
+                      className="mt-3 block"
+                    >
+                      <h3 className="line-clamp-2 text-sm font-bold leading-snug text-[#F5F5F5] transition group-hover:text-[#FF8C42]">
+                        {blog.title}
+                      </h3>
+                    </Link>
+
+                    {/* Description */}
+                    {/* Author */}
+                    <div className="mt-4 flex min-w-0 items-center gap-2 text-sm text-[#B3B3B3]">
+                      <FaUser className="shrink-0 text-[#FF8C42]" />
+
+                      <span className="truncate">
+                        {blog?.user?.fullname ||
+                          blog?.user?.username ||
+                          "GlobeGreeks Author"}
+                      </span>
+                    </div>
+
+                    {/* Social Stats */}
+                    <div className="mt-auto mt-5 flex items-center justify-between gap-3 border-t border-[#303030] pt-4">
+                      {/* Views */}
+                      <span
+                        className="inline-flex items-center gap-1.5 text-sm text-[#858585]"
+                        title="Views"
+                      >
+                        <FaEye className="text-[#FF8C42]" />
+                        {formatCount(blog.viewsCount) || 0}
+                      </span>
+
+                      {/* Likes */}
+                      <button
+                        type="button"
+                        className="inline-flex items-center gap-1.5 rounded-md text-sm text-[#B3B3B3] transition hover:text-[#FF8C42]"
+                        aria-label={`Like ${blog.title}`}
+                        onClick={(e) => handleLike(e, blog._id)}
+                      >
+                        <FaHeart
+                          className={
+                            blog.isLiked ? "text-[#FF8C42]" : "text-[#858585]"
+                          }
+                        />
+                        {formatCount(blog.likesCount) || 0}
+                      </button>
+
+                      {/* Share */}
+                      <button
+                        type="button"
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#303030] text-[#B3B3B3] transition hover:border-[#FF6B00] hover:bg-[#FF6B00]/10 hover:text-[#FF8C42]"
+                        onClick={(e) => handleShare(e, blog)}
+                        aria-label={`Share ${blog.title}`}
+                      >
+                        <FaShareNodes />
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              ))}
+          </div>
+
+          <div className="mt-8">
             <AdContainer />
-          </>
-        ) : (
-          <>
-            <Loading2 />
-          </>
-        )}
+          </div>
+        </>
       </div>
-    </div>
+    </section>
   );
 };
 

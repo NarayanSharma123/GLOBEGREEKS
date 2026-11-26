@@ -4,21 +4,47 @@ import jwt from "jsonwebtoken";
 
 export const signup = async (req, res) => {
   try {
-    const { fullname, email, password, isAdmin } = req.body;
+    const {
+      fullname,
+      username,
+      email,
+      password,
+      bio,
+      country,
+      state,
+      website,
+      socialLinks,
+      isAdmin,
+    } = req.body;
 
-    if (!fullname || !email || !password)
+    if (!fullname || !username || !email || !password)
       return res.status(400).json({ message: "All fields are required" });
 
     const exist = await Users.findOne({ email });
     if (exist) return res.status(400).json({ message: "User already exists" });
+
+    const existingUsername = await Users.findOne({ username });
+    if (existingUsername) {
+      return res.status(409).json({
+        success: false,
+        message:
+          "This username is already taken. Please choose another username.",
+      });
+    }
 
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
     const newUser = new Users({
       fullname,
+      username,
       email,
       password: hashedPassword,
+      bio,
+      country,
+      state,
+      website,
+      socialLinks,
       isAdmin,
     });
     await newUser.save();
@@ -35,7 +61,8 @@ export const signup = async (req, res) => {
     );
     res.status(200).json({ newUser, token });
   } catch (error) {
-    res.status(400).json({ message: "Signup Failed" });
+    console.log("Signup error:-- ", error);
+    res.status(500).json({ message: "Signup Failed" });
   }
 };
 
@@ -65,7 +92,7 @@ export const login = async (req, res) => {
     );
     res.status(200).json({ user, token, email: user.email });
   } catch (error) {
-    res.status(400).json({ message: "Login Failed" });
+    res.status(500).json({ message: "Login Failed" });
   }
 };
 
@@ -87,14 +114,33 @@ export const profile = async (req, res) => {
 export const editProfile = async (req, res) => {
   try {
     const userId = req.user._id;
-    const { fullname, email } = req.body;
+    const {
+      fullname,
+      username,
+      email,
+      bio,
+      country,
+      state,
+      website,
+      socialLinks,
+    } = req.body;
 
-    if (!fullname || !email)
-      return res.status(400).json({ message: "All Fields are required!" });
+    const existingUsername = await Users.findOne({
+      username,
+      _id: { $ne: userId },
+    });
+
+    if (existingUsername) {
+      return res.status(409).json({
+        success: false,
+        message:
+          "This username is already taken. Please choose another username.",
+      });
+    }
 
     const updatedUser = await Users.findByIdAndUpdate(
       userId,
-      { fullname, email },
+      { fullname, username, email, bio, country, state, website, socialLinks },
       { returnDocument: "after" },
     );
 

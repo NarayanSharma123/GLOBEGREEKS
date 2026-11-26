@@ -6,7 +6,6 @@ import {
   XAxis,
   YAxis,
   Tooltip,
-  Cell,
   CartesianGrid,
   ResponsiveContainer,
 } from "recharts";
@@ -22,57 +21,110 @@ const UserGrowthChart = () => {
           `${import.meta.env.VITE_BACKEND_URL}/api/admin/users/growth-chart/month`,
         );
         setData(res.data.result);
-        toast.success("Fetched User Monthly Growth Data.");
       } catch (error) {
         toast.error(
           "Failed to fetch User Monthly Growth Data. Please try again.",
         );
       }
     };
+
     fetchData();
   }, []);
 
-  const COLORS = [
-    "#6366F1", // indigo
-    "#22C55E", // green
-    "#F59E0B", // yellow
-    "#EF4444", // red
-    "#0EA5E9", // sky
-    "#A855F7", // purple
-    "#14B8A6", // teal
-  ];
-
   return (
-    <>
-      {/* Chart Card */}
-      <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-md p-5 h-[350px]">
-        <h2 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-4">
+    <div className="w-full min-w-0 bg-[#101010] border border-white/10 rounded-2xl shadow-lg p-4 sm:p-5 h-[350px] sm:h-[380px]">
+      {/* Header */}
+      <div className="mb-4">
+        <h2 className="text-base sm:text-lg font-semibold text-white">
           Monthly Users
         </h2>
 
+        <p className="text-xs sm:text-sm text-gray-500 mt-1">
+          Monthly user registration growth
+        </p>
+      </div>
+
+      {/* Chart */}
+      <div className="w-full h-[260px] sm:h-[285px] min-w-0">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data}>
-            <XAxis dataKey="month" stroke="#9CA3AF" />
-            <YAxis stroke="#9CA3AF" />
-            <Tooltip cursor={{ fill: "transparent" }} />
+          <BarChart
+            data={data}
+            margin={{
+              top: 10,
+              right: 5,
+              left: -20,
+              bottom: 5,
+            }}
+            barCategoryGap="25%"
+          >
             <CartesianGrid
-              strokeDasharray="3 3"
-              stroke="#e5e7eb"
-              className="dark:stroke-gray-700"
+              strokeDasharray="4 4"
+              stroke="#292929"
+              vertical={false}
             />
 
-            <Bar dataKey="users" radius={[8, 8, 0, 0]}>
-              {data.map((entry, index) => (
-                <Cell
-                  key={`cell-${index}`}
-                  fill={COLORS[index % COLORS.length]}
-                />
-              ))}
-            </Bar>
+            <XAxis
+              dataKey="month"
+              stroke="#737373"
+              tick={{
+                fill: "#A3A3A3",
+                fontSize: 11,
+              }}
+              axisLine={false}
+              tickLine={false}
+              dy={10}
+              interval="preserveStartEnd"
+              minTickGap={10}
+            />
+
+            <YAxis
+              stroke="#737373"
+              tick={{
+                fill: "#A3A3A3",
+                fontSize: 11,
+              }}
+              axisLine={false}
+              tickLine={false}
+              allowDecimals={false}
+              width={35}
+            />
+
+            <Tooltip
+              cursor={{ fill: "rgba(255, 140, 66, 0.08)" }}
+              contentStyle={{
+                backgroundColor: "#1A1A1A",
+                border: "1px solid #FF8C42",
+                borderRadius: "10px",
+                color: "#fff",
+                fontSize: "13px",
+                padding: "10px 14px",
+              }}
+              labelStyle={{
+                color: "#FF8C42",
+                fontWeight: 600,
+                marginBottom: "5px",
+              }}
+              itemStyle={{
+                color: "#fff",
+              }}
+            />
+
+            <Bar
+              dataKey="users"
+              name="Users"
+              fill="#FF8C42"
+              radius={[7, 7, 0, 0]}
+              maxBarSize={45}
+              activeBar={{
+                fill: "#FF6B00",
+                stroke: "#FF8C42",
+                strokeWidth: 1,
+              }}
+            />
           </BarChart>
         </ResponsiveContainer>
       </div>
-    </>
+    </div>
   );
 };
 

@@ -7,3 +7,4 @@ const router = express.Router();
 router.get("/terms", authMiddleware, getTerms);
 
 export default router;
+ 

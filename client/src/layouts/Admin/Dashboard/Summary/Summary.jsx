@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import api from "../../../../utils/api";
 import { toast } from "react-toastify";
+import {
+  FiFileText,
+  FiEye,
+  FiHeart,
+  FiTrendingUp,
+  FiBarChart2,
+} from "react-icons/fi";
 
 const Summary = () => {
-  const [summary, setSummary] = useState([]);
-  const navigate = useNavigate();
+  const [summary, setSummary] = useState({});
 
   useEffect(() => {
     const fetchData = async () => {
@@ -14,70 +19,122 @@ const Summary = () => {
           `${import.meta.env.VITE_BACKEND_URL}/api/admin/blogs/dashboard-summary`,
         );
         setSummary(res.data);
+        console.log(res.data);
+        console.log("Total views: ", res.data.totalViews);
+        console.log("Total likes: ", res.data.totalLikes);
+        console.log("Total blogs: ", res.data.totalBlogs);
+        console.log("avg views: ", res.data.avgViews);
+        console.log("avg likes: ", res.data.avgLikes);
+
         toast.success("Fetched all 📊 Overall Engagement Summary");
       } catch (error) {
+        console.log(
+          "Summary error: ",
+          error?.response?.data?.message || error?.message,
+        );
         toast.error("Failed to load 📊 Overall Engagement Summary, Try again.");
       }
     };
+
     fetchData();
   }, []);
 
+  const summaryCards = [
+    {
+      title: "Total Blogs",
+      value: summary?.totalBlogs,
+      icon: FiFileText,
+      description: "Published blog content",
+    },
+    {
+      title: "Total Views",
+      value: summary?.totalViews,
+      icon: FiEye,
+      description: "Overall blog views",
+    },
+    {
+      title: "Total Likes",
+      value: summary?.totalLikes,
+      icon: FiHeart,
+      description: "Total audience likes",
+    },
+    {
+      title: "Avg Likes / Blog",
+      value: summary?.avgLikes,
+      icon: FiTrendingUp,
+      description: "Average likes per blog",
+    },
+    {
+      title: "Avg Views / Blog",
+      value: summary?.avgViews,
+      icon: FiBarChart2,
+      description: "Average views per blog",
+    },
+  ];
+
   return (
-    <div className="mt-6 p-6">
-      <h2 className="text-2xl font-semibold mb-6 text-gray-800 dark:text-gray-100">
-        📊 Overall Engagement Summary
-      </h2>
+    <div className="w-full min-w-0 mt-6 sm:mt-8">
+      {/* Section Header */}
+      <div className="mb-5 sm:mb-6">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl bg-[#FF8C42]/10 border border-[#FF8C42]/20">
+            <FiBarChart2 className="text-[#FF8C42] text-xl" />
+          </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-        {/* Total Blogs */}
-        <div className="bg-white dark:bg-gray-800 shadow-md rounded-2xl p-6 hover:shadow-lg transition dark:shadow-gray-900/40">
-          <p className="text-gray-500 dark:text-gray-400 text-sm">
-            Total Blogs
-          </p>
-          <h3 className="text-3xl font-bold text-indigo-600 mt-2">
-            {summary?.totalBlogs}
-          </h3>
+          <div className="min-w-0">
+            <h2 className="text-lg sm:text-xl lg:text-2xl font-semibold text-white">
+              Overall Engagement Summary
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-500 mt-1">
+              A quick overview of your blog performance
+            </p>
+          </div>
         </div>
 
-        {/* Total Views */}
-        <div className="bg-white dark:bg-gray-800 shadow-md rounded-2xl p-6 hover:shadow-lg transition dark:shadow-gray-900/40">
-          <p className="text-gray-500 dark:text-gray-400 text-sm">
-            Total Views
-          </p>
-          <h3 className="text-3xl font-bold text-blue-600 mt-2">
-            {summary?.totalViews}
-          </h3>
-        </div>
+        <div className="w-16 h-1 bg-gradient-to-r from-[#FF8C42] to-[#FF6B00] rounded-full mt-4" />
+      </div>
 
-        {/* Total Likes */}
-        <div className="bg-white dark:bg-gray-800 shadow-md rounded-2xl p-6 hover:shadow-lg transition dark:shadow-gray-900/40">
-          <p className="text-gray-500 dark:text-gray-400 text-sm">
-            Total Likes
-          </p>
-          <h3 className="text-3xl font-bold text-red-500 mt-2">
-            {summary?.totalLikes}
-          </h3>
-        </div>
+      {/* Summary Cards */}
+      <div className="grid grid-cols-1 min-[480px]:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
+        {summaryCards.map((card, index) => {
+          const Icon = card.icon;
 
-        {/* Avg Likes */}
-        <div className="bg-white dark:bg-gray-800 shadow-md rounded-2xl p-6 hover:shadow-lg transition dark:shadow-gray-900/40">
-          <p className="text-gray-500 dark:text-gray-400 text-sm">
-            Avg Likes / Blog
-          </p>
-          <h3 className="text-3xl font-bold text-pink-500 mt-2">
-            {summary?.avgLikes}
-          </h3>
-        </div>
+          return (
+            <div
+              key={index}
+              className="group relative min-w-0 overflow-hidden bg-[#101010] border border-white/10 rounded-2xl p-4 sm:p-5 shadow-lg hover:border-[#FF8C42]/40 hover:bg-[#141414] transition-all duration-300"
+            >
+              {/* Background Glow */}
+              <div className="absolute -top-12 -right-12 w-28 h-28 bg-[#FF8C42]/5 rounded-full blur-2xl group-hover:bg-[#FF8C42]/10 transition-all duration-300" />
 
-        {/* Avg Views */}
-        <div className="bg-white dark:bg-gray-800 shadow-md rounded-2xl p-6 hover:shadow-lg transition dark:shadow-gray-900/40">
-          <p className="text-gray-500 dark:text-gray-400 text-sm">
-            Avg Views / Blog
-          </p>
-          <h3 className="text-3xl font-bold text-green-600 mt-2">
-            {summary?.avgViews}
-          </h3>
-        </div>
+              {/* Card Content */}
+              <div className="relative z-10">
+                <div className="flex items-center justify-between gap-3 mb-5">
+                  <p className="text-xs sm:text-sm text-gray-400 font-medium">
+                    {card.title}
+                  </p>
+
+                  <div className="w-9 h-9 shrink-0 flex items-center justify-center rounded-xl bg-[#FF8C42]/10 border border-[#FF8C42]/20 group-hover:bg-[#FF8C42]/15 transition-colors">
+                    <Icon className="text-[#FF8C42] text-lg" />
+                  </div>
+                </div>
+
+                <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight break-words tabular-nums">
+                  {typeof card.value === "number"
+                    ? card.value.toLocaleString("en-IN")
+                    : (card.value ?? 0)}
+                </h3>
+
+                <p className="text-[11px] sm:text-xs text-gray-500 mt-2">
+                  {card.description}
+                </p>
+              </div>
+
+              {/* Bottom Accent */}
+              <div className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#FF8C42]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            </div>
+          );
+        })}
       </div>
     </div>
   );

@@ -4,23 +4,80 @@ const userSchema = new mongoose.Schema(
   {
     fullname: {
       type: String,
-      require: true,
+      required: true,
       trim: true,
     },
-    email: {
+
+    username: {
       type: String,
-      require: true,
+      required: true,
       unique: true,
       trim: true,
       lowercase: true,
     },
+
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+      lowercase: true,
+    },
+
     password: {
       type: String,
-      require: true,
+      required: true,
     },
-    isAdmin: { type: Boolean, default: false }, 
+
+    bio: {
+      type: String,
+      trim: true,
+      default: "",
+      maxlength: 500,
+    },
+
+    country: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    state: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    website: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+
+    socialLinks: {
+      type: [
+        {
+          title: {
+            type: String,
+            trim: true,
+          },
+          link: {
+            type: String,
+            trim: true,
+          },
+        },
+      ],
+      default: [],
+    },
+
+    isAdmin: {
+      type: Boolean,
+      default: false,
+    },
   },
-  { timestamps: true },
+  {
+    timestamps: true,
+  },
 );
 
 export default mongoose.model("User", userSchema);

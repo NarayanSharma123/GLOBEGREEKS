@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import api from "../../../../utils/api";
+import { toast } from "react-toastify";
 
 const RecentUsers = () => {
   const [users, setUsers] = useState([]);
@@ -11,51 +12,75 @@ const RecentUsers = () => {
           `${import.meta.env.VITE_BACKEND_URL}/api/admin/users`,
         );
         setUsers(res.data);
-        toast.success("Successfully fetched recent users data.");
       } catch (error) {
-        toast.error("Failed to fetched recent users data,Try again.");
+        toast.error("Failed to fetch recent users data. Try again.");
       }
     };
+
     fetchData();
   }, []);
 
+  const recentUsers = [...users]
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    .slice(0, 5);
+
   return (
-    <>
-      <div className="bg-white dark:bg-gray-900 h-62 shadow-lg rounded-2xl p-6 lg:w-[450px] max-w-2xl mx-auto mt-10">
-        <h2 className="text-xl font-bold mb-4 text-gray-700 dark:text-gray-200">
-          Recent Users
-        </h2>
-
-        <div className="space-y-4 overflow-auto h-[83%]">
-          {[...users]
-            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-            .slice(0, 5)
-            .map((user) => (
-              <div
-                key={user._id}
-                className="flex justify-between items-center bg-gray-50 dark:bg-gray-800 p-4 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition"
-              >
-                <div>
-                  <p className="font-semibold text-gray-800 dark:text-gray-100">
-                    {user.fullname}
-                  </p>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
-                    {user.email}
-                  </p>
-                </div>
-
-                <span className="text-sm text-gray-400">
-                  {new Date(user.createdAt).toLocaleDateString("en-IN", {
-                    month: "short",
-                    year: "numeric",
-                    day: "numeric",
-                  })}
-                </span>
-              </div>
-            ))}
+    <div className="w-full min-w-0 bg-[#101010] border border-white/10 shadow-lg rounded-2xl p-4 sm:p-5 lg:p-6 mt-5 lg:mt-0">
+      {/* Header */}
+      <div className="flex items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 className="text-lg sm:text-xl font-bold text-white">
+            Recent Users
+          </h2>
+          <p className="text-xs sm:text-sm text-gray-500 mt-1">
+            Latest registered users
+          </p>
         </div>
+
+        <span className="text-xs font-semibold text-[#FF8C42] bg-[#FF8C42]/10 border border-[#FF8C42]/20 px-3 py-1.5 rounded-full whitespace-nowrap">
+          {recentUsers.length} Users
+        </span>
       </div>
-    </>
+
+      {/* Users List */}
+      <div className="space-y-3 max-h-[320px] overflow-y-auto pr-1 custom-scrollbar">
+        {recentUsers.length > 0 ? (
+          recentUsers.map((user) => (
+            <div
+              key={user._id}
+              className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 bg-[#181818] border border-white/5 p-3 sm:p-4 rounded-xl hover:border-[#FF8C42]/30 hover:bg-[#1c1c1c] transition-all duration-300"
+            >
+              {/* User Details */}
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold text-sm sm:text-base text-gray-100 truncate">
+                  {user.fullname}
+                </p>
+
+                <p className="text-xs sm:text-sm text-gray-500 truncate mt-1">
+                  {user.email}
+                </p>
+              </div>
+
+              {/* Registration Date */}
+              <span className="text-xs text-gray-400 bg-[#222222] border border-white/5 px-3 py-1.5 rounded-lg whitespace-nowrap self-start sm:self-auto">
+                {new Date(user.createdAt).toLocaleDateString("en-IN", {
+                  month: "short",
+                  year: "numeric",
+                  day: "numeric",
+                })}
+              </span>
+            </div>
+          ))
+        ) : (
+          <div className="flex flex-col items-center justify-center py-12 text-center">
+            <p className="text-gray-400 text-sm font-medium">No users found</p>
+            <p className="text-gray-600 text-xs mt-1">
+              Recently registered users will appear here.
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
   );
 };
 

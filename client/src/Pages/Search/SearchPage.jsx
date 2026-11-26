@@ -5,9 +5,8 @@ import { FaEye, FaArrowRight, FaHeart } from "react-icons/fa";
 import { FaShareNodes } from "react-icons/fa6";
 import AdContainer from "../Ads/AdContainer";
 import NotCatFound from "../Blogs/NotCatFound";
-import Loader from "react-js-loader";
 import { toast } from "react-toastify";
-import Loading2 from "../Loader/Loading2";
+import MainLoader from "../Loader/MainLoader";
 
 const SearchPage = () => {
   const location = useLocation();
@@ -36,6 +35,26 @@ const SearchPage = () => {
 
     fetchData();
   }, [query]);
+
+  const formatCount = (count) => {
+    if (count >= 1_000_000_000_000) {
+      return `${(count / 1_000_000_000_000).toFixed(1).replace(/\.0$/, "")}T`;
+    }
+
+    if (count >= 1_000_000_000) {
+      return `${(count / 1_000_000_000).toFixed(1).replace(/\.0$/, "")}B`;
+    }
+
+    if (count >= 1_000_000) {
+      return `${(count / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
+    }
+
+    if (count >= 1_000) {
+      return `${(count / 1_000).toFixed(1).replace(/\.0$/, "")}K`;
+    }
+
+    return count;
+  };
 
   const handleLike = async (e, blogId) => {
     e.preventDefault();
@@ -89,89 +108,180 @@ const SearchPage = () => {
   };
 
   return (
-    <div className="w-full pt-32 pb-16 bg-[#FFC0C7] dark:bg-[#3B1F24]">
-      <div className="flex justify-center mb-8">
-        <h1 className="text-3xl font-bold text-center text-gray-800 dark:text-gray-200">
-          Search Results for "{query}"
+    <div className="min-h-screen w-full bg-[#121212] px-4 py-8 text-[#F5F5F5] sm:px-6 sm:py-10">
+      {/* Page Heading */}
+      <div className="mx-auto mb-8 max-w-7xl">
+        <p className="mb-2 text-center text-xs font-bold uppercase tracking-[0.2em] text-[#FF8C42]">
+          Discover & Explore
+        </p>
+
+        <h1 className="break-words text-center text-2xl font-extrabold tracking-tight sm:text-3xl md:text-4xl">
+          Search Results
         </h1>
+
+        <p className="mt-2 break-words text-center text-sm text-[#858585] sm:text-base">
+          Results for{" "}
+          <span className="font-semibold text-[#FF8C42]">"{query}"</span>
+        </p>
       </div>
 
+      {/* Loading */}
       {loading && (
-        <div className="text-center text-gray-700 font-medium">
-          <Loading2 />
+        <div className="flex min-h-[220px] items-center justify-center">
+          <MainLoader />
         </div>
       )}
 
+      {/* Empty State */}
       {!loading && blogList.length === 0 && (
-        <div className="text-center text-gray-700 font-medium">
+        <div className="flex min-h-[250px] flex-col items-center justify-center text-center">
           <NotCatFound />
+
+          <h2 className="mt-4 text-lg font-bold text-[#F5F5F5]">
+            No blogs found
+          </h2>
+
+          <p className="mt-2 max-w-md text-sm leading-6 text-[#858585]">
+            We couldn't find any blogs matching your search. Try different
+            keywords to discover more stories.
+          </p>
+
+          <Link
+            to="/blogs"
+            className="mt-5 inline-flex items-center justify-center rounded-lg bg-[#FF6B00] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#E85D04]"
+          >
+            Explore All Blogs
+          </Link>
         </div>
       )}
 
-      <div className="w-full flex flex-col sm:flex-row flex-wrap sm:justify-evenly gap-7 items-center">
-        {blogList.map((blog, idx) => (
-          <React.Fragment key={blog._id}>
-            <Link to={blog?.slug && `/blogs/${blog.slug}`}>
-              <div className="sm:w-[300px] w-[270px] md:w-[350px] mb-2 bg-white dark:bg-[#1E293B] rounded-xl shadow-md hover:shadow-xl transition duration-300 overflow-hidden">
-                <div className="w-full overflow-hidden relative">
-                  <img
-                    src={blog.img}
-                    alt={blog.title}
-                    className="w-full h-auto max-h-60 object-contain hover:scale-105 transition duration-300"
-                  />
-                </div>
-                <div className="p-4">
-                  <div className="flex justify-between items-center text-[11px] text-gray-900 dark:text-gray-100">
-                    <span className="bg-blue-50 text-blue-600 dark:bg-blue-900/40 dark:text-blue-300 px-2 py-1 rounded-md font-medium">
-                      {blog.category}
-                    </span>
-                    <span>
-                      {new Date(blog.createdAt).toLocaleDateString("en-IN")}
-                    </span>
-                  </div>
+      {/* Search Results */}
+      {!loading && blogList.length > 0 && (
+        <div className="mx-auto max-w-7xl">
+          <p className="mb-5 text-sm text-[#858585]">
+            Found{" "}
+            <span className="font-semibold text-[#F5F5F5]">
+              {blogList.length}
+            </span>{" "}
+            {blogList.length === 1 ? "result" : "results"}
+          </p>
 
-                  <h2 className="mt-3 text-base font-semibold text-gray-900 dark:text-gray-200 leading-snug">
-                    {blog.title}
-                  </h2>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {blogList.map((blog, idx) => (
+              <React.Fragment key={blog._id}>
+                <article className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#303030] bg-[#181818] transition-all duration-300 hover:-translate-y-1 hover:border-[#FF6B00]/50 hover:shadow-xl hover:shadow-black/20">
+                  {/* Blog Image */}
+                  <Link
+                    to={blog?.slug ? `/blogs/${blog.slug}` : "/blogs"}
+                    className="relative block h-44 overflow-hidden bg-[#1E1E1E] sm:h-48"
+                  >
+                    <img
+                      src={blog.img}
+                      alt={blog.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
 
-                  <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 line-clamp-2">
-                    {blog.content}
-                  </p>
+                    {blog.category && (
+                      <span className="absolute left-3 top-3 max-w-[85%] truncate rounded-md border border-white/10 bg-[#121212]/90 px-3 py-1.5 text-[11px] font-semibold capitalize text-[#FF8C42] backdrop-blur-sm">
+                        {blog.category}
+                      </span>
+                    )}
+                  </Link>
 
-                  <div className="mt-4 flex flex-col text-[15px] text-gray-500 dark:text-gray-300">
-                    <div className="flex w-full justify-between">
-                      <span className="flex items-center gap-1">
-                        <FaEye /> {blog.viewsCount}
+                  {/* Blog Content */}
+                  <div className="flex flex-1 flex-col p-4">
+                    {/* Date */}
+                    <p className="text-xs text-[#858585]">
+                      {new Date(blog.createdAt).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      })}
+                    </p>
+
+                    {/* Title */}
+                    <Link
+                      to={blog?.slug ? `/blogs/${blog.slug}` : "/blogs"}
+                      className="mt-2"
+                    >
+                      <h2 className="break-words text-sm font-bold leading-6 text-[#F5F5F5] transition-colors group-hover:text-[#FF8C42] sm:text-lg line-clamp-2 min-h-12">
+                        {blog.title}
+                      </h2>
+                    </Link>
+
+                    {/* Description */}
+                    <p className="mt-2 line-clamp-3 break-words text-xs leading-6 text-[#B3B3B3]">
+                      {blog.content}
+                    </p>
+
+                    {/* Author */}
+                    <div className="pointer-events-none mt-auto mb-3 flex min-w-0 items-center gap-3 border-t border-[#303030] pt-4">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#FF6B00]/30 bg-[#252525] text-sm font-bold text-[#FF8C42]">
+                        {blog?.user?.fullname?.charAt(0).toUpperCase() ||
+                          blog?.user?.username?.charAt(0).toUpperCase() ||
+                          "G"}
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-xs font-semibold text-[#F5F5F5]">
+                          {blog?.user?.fullname ||
+                            blog?.user?.username ||
+                            "GlobeGreeks Author"}
+                        </p>
+                        <p className="mt-0.5 text-[11px] text-[#858585]">
+                          Author
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Engagement Counts */}
+                    <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#303030] pt-3 text-xs text-[#858585]">
+                      {/* Views */}
+                      <span className="flex min-w-0 items-center gap-1.5">
+                        <FaEye className="shrink-0 text-[#FF8C42]" />
+                        <span>{formatCount(blog.viewsCount) ?? 0}</span>
                       </span>
 
-                      <span
-                        className="flex items-center gap-1 cursor-pointer"
+                      {/* Likes */}
+                      <button
+                        type="button"
                         onClick={(e) => handleLike(e, blog._id)}
+                        aria-label={`Like ${blog.title}`}
+                        className="flex min-w-0 items-center gap-1.5 transition-colors hover:text-[#FF8C42]"
                       >
                         <FaHeart
                           className={
-                            blog.isLiked ? "text-red-500" : "text-gray-400"
+                            blog.isLiked ? "text-[#FF8C42]" : "text-[#858585]"
                           }
                         />
-                        {blog.likesCount}
-                      </span>
+                        <span>{formatCount(blog.likesCount) ?? 0}</span>
+                      </button>
 
-                      <span
-                        className="flex items-center gap-1 cursor-pointer"
+                      {/* Share */}
+                      <button
+                        type="button"
                         onClick={(e) => handleShare(e, blog)}
+                        aria-label={`Share ${blog.title}`}
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#303030] text-[#B3B3B3] transition hover:border-[#FF6B00] hover:bg-[#FF6B00]/10 hover:text-[#FF8C42] cursor-pointer"
                       >
-                        <FaShareNodes />
-                      </span>
+                        <FaShareNodes className="text-[#FF8C42]" />
+                      </button>
                     </div>
                   </div>
-                </div>
-              </div>
-            </Link>
+                </article>
 
-            {(idx + 1) % 12 === 0 && <AdContainer />}
-          </React.Fragment>
-        ))}
-      </div>
+                {/* Advertisement */}
+                {(idx + 1) % 12 === 0 && (
+                  <div className="col-span-full">
+                    <AdContainer />
+                  </div>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

@@ -15,17 +15,63 @@ export const GetUserDataByAdmin = async (req, res) => {
   }
 };
 
+export const SearchUserByAdmin = async (req, res) => {
+  try {
+    const { q } = req.query;
+    if (!q)
+      res
+        .status(400)
+        .json({ success: false, message: "Search query required" });
+
+    const user = await Users.find({
+      $or: [
+        { fullname: { $regex: q, $options: "i" } },
+        { username: { $regex: q, $options: "i" } },
+        { email: { $regex: q, $options: "i" } },
+      ],
+    }).select("-password");
+
+    if (!user)
+      return res
+        .status(404)
+        .json({ success: false, message: "User does not exists." });
+
+    res.status(200).json({ success: true, user });
+  } catch (error) {
+    console.log("search user by admin error: ", error.message);
+    res.status(500).json({
+      success: false,
+      message: "Search user by admin error:--",
+      error,
+    });
+  }
+};
+
 export const UpdateUserDataByAdmin = async (req, res) => {
   try {
     const id = req.params.id;
-    const { fullname, email } = req.body;
+    const { fullname, username } = req.body;
+    const userId = req.user._id;
 
-    if (!fullname || !email)
+    if (!fullname || !username)
       return res.status(400).json({ message: "All Fields are required!" });
+
+    const existingUsername = await Users.findOne({
+      username,
+      _id: { $ne: userId },
+    });
+
+    if (existingUsername) {
+      return res.status(409).json({
+        success: false,
+        message:
+          "This username is already taken. Please choose another username.",
+      });
+    }
 
     const updateUser = await Users.findByIdAndUpdate(
       id,
-      { fullname, email },
+      { fullname, username },
       { returnDocument: "after" },
     );
     if (!updateUser) return res.status(400).json({ message: "User not found" });
@@ -69,7 +115,7 @@ export const deleteAccount = async (req, res) => {
   }
 };
 
-// user growth chart monthly
+// // user growth chart monthly
 export const UserGrowthChart = async (req, res) => {
   try {
     const users = await Users.find();
