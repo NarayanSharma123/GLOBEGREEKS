@@ -17,7 +17,7 @@ const Blogs = () => {
   const [loading, setLoading] = useState(false);
   const [blogs, setBlogs] = useState([]);
   const [sortOpen, setSortOpen] = useState(false);
-  const [sortSelected, setSortSelected] = useState("all");
+  const [sortSelected, setSortSelected] = useState("newest");
   const [searchResults, setSearchResults] = useState(null);
   const [search, setSearch] = useState("");
 
@@ -35,7 +35,12 @@ const Blogs = () => {
         `${import.meta.env.VITE_BACKEND_URL}/api/admin/blogs/all`,
       );
       setBlogs(res.data.blogs);
-      toast.success("Blog Fetched Successfully!");
+
+      if (res.data.blogs.length > 0) {
+        toast.success("Blogs loaded successfully!");
+      } else {
+        toast.info("No blogs available at the moment.");
+      }
     } catch (error) {
       toast.error(
         "Unable to load blogs right now. Please refresh the page or try again later.",
@@ -59,13 +64,8 @@ const Blogs = () => {
         );
 
         setSearchResults(res.data.blogs);
-        console.log("Search result: ", res.data.blogs);
       } catch (error) {
         toast.error("Failed to load search data, refresh page and try again.");
-        console.log(
-          "Failed to load search data, refresh page and try again.",
-          error,
-        );
         setSearchResults([]);
       }
     };
@@ -160,17 +160,15 @@ const Blogs = () => {
           <span className="flex items-center gap-2">
             <FaFilter className="text-[#FF8C42]" />
             <span>
-              {sortSelected === "all"
-                ? "All Blogs"
-                : sortSelected === "newest"
-                  ? "Newest First"
-                  : sortSelected === "oldest"
-                    ? "Oldest First"
-                    : sortSelected === "ascending"
-                      ? "Name (A-Z)"
-                      : sortSelected === "descending"
-                        ? "Name (Z-A)"
-                        : "Sort By"}
+              {sortSelected === "newest"
+                ? "Newest First"
+                : sortSelected === "oldest"
+                  ? "Oldest First"
+                  : sortSelected === "ascending"
+                    ? "Name (A-Z)"
+                    : sortSelected === "descending"
+                      ? "Name (Z-A)"
+                      : "Sort By"}
             </span>
           </span>
 
@@ -180,7 +178,6 @@ const Blogs = () => {
         {sortOpen && (
           <div className="absolute left-0 top-[calc(100%+8px)] z-50 w-full overflow-hidden rounded-xl border border-[#353535] bg-[#181818] p-1.5 shadow-2xl shadow-black/50">
             {[
-              { label: "All Blogs", value: "all" },
               { label: "Newest First", value: "newest" },
               { label: "Oldest First", value: "oldest" },
               { label: "Name (A-Z)", value: "ascending" },

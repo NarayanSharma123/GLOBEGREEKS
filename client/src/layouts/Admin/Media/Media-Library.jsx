@@ -15,6 +15,7 @@ import {
 import { MdContentCopy } from "react-icons/md";
 import api from "../../../utils/api";
 import MainLoader from "../../../Pages/Loader/MainLoader";
+import { toast } from "react-toastify";
 
 const MediaLibrary = () => {
   const [media, setMedia] = useState([]);
@@ -60,8 +61,14 @@ const MediaLibrary = () => {
         );
 
         setImageSize(sizes);
+
+        if (res.data.media.length > 0) {
+          toast.success("Media loaded successfully!");
+        } else {
+          toast.info("No media available at the moment.");
+        }
       } catch (error) {
-        console.log("Error while Get all blogs media:", error);
+        toast.error(error.response?.data?.message || "Something went wrong!");
       } finally {
         setLoading(false);
       }
@@ -83,9 +90,8 @@ const MediaLibrary = () => {
         );
 
         setSearchResults(res.data.media);
-        console.log("Media: ", res.data.media);
       } catch (error) {
-        console.log("Error while Search blogs media:", error);
+        toast.error(error.response?.data?.message || "Something went wrong!");
         setSearchResults([]);
       }
     };

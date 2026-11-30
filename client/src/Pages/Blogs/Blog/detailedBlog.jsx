@@ -12,10 +12,8 @@ import {
 import { FaShareNodes } from "react-icons/fa6";
 
 import AdContainer from "../../Ads/AdContainer";
-import BlogNotFound from "./BlogNotFound";
 import { toast } from "react-toastify";
 import MainLoader from "../../Loader/MainLoader";
-import NotFound from "../../NotFound";
 
 const DetailedBlog = () => {
   const [blogs, setBlogs] = useState([]);
@@ -158,9 +156,20 @@ const DetailedBlog = () => {
     ?.split("\r\n\r\n")
     .map((para) => para.trim());
 
-  const totalparagraph = paragraphs?.length || 0;
-  const limit = isLoggedIn ? totalparagraph : Math.ceil(totalparagraph * 0.55);
-  const limitParas = paragraphs?.slice(0, limit);
+  const WORD_LIMIT = 250;
+
+  const allWords = blogs?.content?.trim().split(/\s+/) || [];
+
+  const isGuest = !isLoggedIn;
+  const isContentLocked = isGuest && allWords.length > WORD_LIMIT;
+
+  const visibleContent = isContentLocked
+    ? allWords.slice(0, WORD_LIMIT).join(" ")
+    : blogs?.content || "";
+
+  const previewContent = isContentLocked
+    ? allWords.slice(WORD_LIMIT, WORD_LIMIT + 35).join(" ")
+    : "";
 
   return (
     <div className="min-h-screen bg-[#121212] pb-10 pt-8 text-[#F5F5F5] sm:pt-10">
@@ -273,54 +282,44 @@ const DetailedBlog = () => {
 
       {/* Article Content */}
       <div className="relative mx-auto mt-8 max-w-3xl px-4 sm:mt-10 sm:px-6">
-        {limitParas?.map((para, index) => {
-          const isLast = index === limitParas.length - 1;
+        {/* Visible Content */}
+        <div className="whitespace-pre-line break-words text-base leading-8 text-[#B3B3B3] sm:text-lg sm:leading-9">
+          {visibleContent}
+        </div>
 
-          return (
-            <React.Fragment key={index}>
-              <p
-                className={`mb-6 whitespace-pre-line break-words text-base leading-8 text-[#B3B3B3] sm:text-lg sm:leading-9 ${
-                  !isLoggedIn && isLast ? "select-none blur-sm" : ""
-                }`}
-              >
-                {para}
+        {/* Guest Preview & Login Overlay */}
+        {isContentLocked && (
+          <div className="relative -mt-2">
+            {/* Blurred Preview */}
+            <div className="pointer-events-none max-h-36 overflow-hidden select-none blur-[3px]">
+              <p className="whitespace-pre-line break-words text-base leading-8 text-[#B3B3B3] sm:text-lg sm:leading-9">
+                {previewContent}
               </p>
-
-              {(index + 1) % 10 === 0 && (
-                <div className="my-10">
-                  <AdContainer />
-                </div>
-              )}
-            </React.Fragment>
-          );
-        })}
-
-        {/* Guest Login Overlay */}
-        {!isLoggedIn && (
-          <div className="absolute bottom-0 left-0 z-10 flex min-h-56 w-full flex-col items-center justify-end rounded-xl border-t border-[#FF6B00]/20 bg-gradient-to-t from-[#121212] via-[#121212]/95 to-[#121212]/70 px-5 pb-6 pt-12 text-center">
-            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#FF6B00]/30 bg-[#FF6B00]/10 text-xl text-[#FF8C42]">
-              <FaLock />
             </div>
 
-            <h2 className="text-xl font-bold text-[#F5F5F5]">
-              Unlock the Full Article
-            </h2>
+            {/* Gradient Overlay */}
+            <div className="absolute inset-0 flex flex-col items-center justify-end rounded-xl border-t border-[#FF6B00]/20 bg-gradient-to-b from-[#121212]/40 via-[#121212]/95 to-[#121212] px-5 pb-7 pt-10 text-center">
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#FF6B00]/30 bg-[#FF6B00]/10 text-xl text-[#FF8C42]">
+                <FaLock />
+              </div>
 
-            <p className="mt-2 max-w-sm text-sm leading-6 text-[#B3B3B3]">
-              You're viewing a preview. Log in to continue reading the complete
-              article.
-            </p>
+              <h2 className="text-xl font-bold text-[#F5F5F5]">
+                Unlock the Full Article
+              </h2>
 
-            <Link to={"/user/login"}>
-              {" "}
-              <button
-                type="button"
+              <p className="mt-2 max-w-sm text-sm leading-6 text-[#B3B3B3]">
+                You've reached the free reading limit. Log in to continue
+                reading the complete article.
+              </p>
+
+              <Link
+                to="/user/login"
                 className="mt-5 inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#FF6B00] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#E85D04]"
               >
                 Continue Reading
                 <FaArrowRight />
-              </button>
-            </Link>
+              </Link>
+            </div>
           </div>
         )}
       </div>

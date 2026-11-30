@@ -19,19 +19,7 @@ const Summary = () => {
           `${import.meta.env.VITE_BACKEND_URL}/api/admin/blogs/dashboard-summary`,
         );
         setSummary(res.data);
-        console.log(res.data);
-        console.log("Total views: ", res.data.totalViews);
-        console.log("Total likes: ", res.data.totalLikes);
-        console.log("Total blogs: ", res.data.totalBlogs);
-        console.log("avg views: ", res.data.avgViews);
-        console.log("avg likes: ", res.data.avgLikes);
-
-        toast.success("Fetched all 📊 Overall Engagement Summary");
       } catch (error) {
-        console.log(
-          "Summary error: ",
-          error?.response?.data?.message || error?.message,
-        );
         toast.error("Failed to load 📊 Overall Engagement Summary, Try again.");
       }
     };

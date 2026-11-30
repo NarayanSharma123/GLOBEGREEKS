@@ -34,7 +34,6 @@ const AddBlogsByUser = () => {
         setUser(res.data);
         toast.success("Successfully fetch your profile data.");
       } catch (error) {
-        console.log("Profile error:--", error);
         toast.error("Failed to load profile data. Please try again.");
       } finally {
         setLoading(false);
@@ -50,7 +49,6 @@ const AddBlogsByUser = () => {
         setLoading(true);
         if (!user?._id) return;
 
-        console.log("User id: ", user._id);
         const res = await api.get(
           `${import.meta.env.VITE_BACKEND_URL}/blog/user/${user._id}`,
         );
@@ -142,7 +140,6 @@ const AddBlogsByUser = () => {
 
         setCategory(res.data.categories);
         toast.success("Successfully get all category.");
-        console.log("All cat: ", res.data.categories);
       } catch (error) {
         console.log("Category fetching error: ", error);
       }

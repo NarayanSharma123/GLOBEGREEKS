@@ -3,6 +3,7 @@ import { FiPlus, FiEdit2, FiTrash2 } from "react-icons/fi";
 import api from "../../../utils/api";
 import { useNavigate } from "react-router-dom";
 import MainLoader from "../../../Pages/Loader/MainLoader";
+import { toast } from "react-toastify";
 
 const Categories = () => {
   const [categories, setCategories] = useState([]);
@@ -22,9 +23,14 @@ const Categories = () => {
       );
 
       setCategories(res.data.categories || []);
-      console.log("Category: ", res.data.categories);
+
+      if (res.data.categories.length > 0) {
+        toast.success("Categories loaded successfully!");
+      } else {
+        toast.info("No categories available at the moment.");
+      }
     } catch (error) {
-      console.log("Error while get categories: ", error);
+      toast.error(error.response?.data?.message || "Something went wrong!");
     } finally {
       setLoading(false);
     }
@@ -42,8 +48,6 @@ const Categories = () => {
       );
       if (!confirmDeleteBlog) return;
 
-      console.log("Category id: ", categoryId);
-
       await api.delete(
         `${import.meta.env.VITE_BACKEND_URL}/api/admin/categories/delete/${categoryId}`,
       );
@@ -52,9 +56,8 @@ const Categories = () => {
         prevCat.filter((cat) => cat?._id !== categoryId),
       );
       GetAllCategories();
-      // console.log("Delete cat: ", res.data.categories);
     } catch (error) {
-      console.log("Delete category error: ", error);
+      toast.error(error.response?.data?.message || "Something went wrong!");
     }
   };
 

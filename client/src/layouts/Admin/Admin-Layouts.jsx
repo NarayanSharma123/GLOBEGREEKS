@@ -69,7 +69,7 @@ const AdminLayouts = () => {
       items: [
         {
           name: "Dashboard",
-          path: "/admin/dashboard",
+          path: "/admin",
           icon: FaTachometerAlt,
         },
         {

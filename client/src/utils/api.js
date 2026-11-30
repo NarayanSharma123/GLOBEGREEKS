@@ -19,9 +19,34 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response && error.response.status === 401) {
-      localStorage.removeItem("jwt");
-      window.location.href = "/user/login";
+    if (error.response?.status === 401) {
+      const token = localStorage.getItem("jwt");
+
+      const publicPages = [
+        "/",
+        "/blogs",
+        "/about",
+        "/contact",
+        "/search",
+        "/privacy-policy",
+        "/terms-conditions",
+        "/help-center",
+        "/user/login",
+        "/user/signup",
+      ];
+
+      const currentPath = window.location.pathname;
+
+      const isPublicPage = publicPages.some(
+        (path) =>
+          currentPath === path ||
+          (path !== "/" && currentPath.startsWith(path + "/")),
+      );
+
+      if (token && !isPublicPage) {
+        localStorage.removeItem("jwt");
+        window.location.href = "/user/login";
+      }
     }
 
     return Promise.reject(error);

@@ -31,9 +31,6 @@ const EditBlogs = () => {
         `${import.meta.env.VITE_BACKEND_URL}/api/admin/blogs/${id}`,
       );
 
-      console.log("API RESPONSE:", res.data);
-      console.log("BLOG NAME:", res.data.blog);
-
       setBlog({
         title: res.data.blog.title || "",
         content: res.data.blog.content || "",
@@ -41,7 +38,7 @@ const EditBlogs = () => {
         tags: res.data.blog.tags || "",
         img: null,
       });
-      console.log(res.data.blog);
+
       toast.success("This Blog Fetched Successfully!");
     } catch (error) {
       toast.error(
@@ -53,7 +50,7 @@ const EditBlogs = () => {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault(); 
+    e.preventDefault();
     setIsSubmitting(true);
     setLoading(true);
 
@@ -74,6 +71,7 @@ const EditBlogs = () => {
       );
 
       setBlog(res.data.blog);
+      toast.success("Successfully saved your blog.");
       navigate("/admin/blogs");
     } catch (error) {
       toast.error(
@@ -101,9 +99,12 @@ const EditBlogs = () => {
       );
 
       setCategories(res.data.categories || []);
-      console.log("Category: ", res.data.categories);
     } catch (error) {
-      console.log("Error while get categories: ", error);
+      toast.error(
+        error?.response?.data?.message ||
+          error?.message ||
+          "Unable to load blogs. Please try again later.",
+      );
     } finally {
       setLoading(false);
     }

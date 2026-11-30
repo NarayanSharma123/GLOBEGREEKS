@@ -8,6 +8,7 @@ import MyBlogs from "./My Blogs/MyBlogs";
 import api from "../../utils/api";
 import { toast } from "react-toastify";
 import MainLoader from "../Loader/MainLoader";
+import { useNavigate } from "react-router-dom";
 
 const Account = () => {
   const [activeTab, setActiveTab] = useState("Profile");
@@ -16,6 +17,8 @@ const Account = () => {
   const [blogs, setBlogs] = useState([]);
   const [blogsCount, setBlogsCount] = useState(0);
   const [loading, setLoading] = useState(false);
+
+  const navigate = useNavigate();
 
   // Fetch profile data
   useEffect(() => {
@@ -121,7 +124,8 @@ const Account = () => {
 
   const handleLogout = () => {
     localStorage.removeItem("jwt");
-    location.href = "/user/login";
+    navigate("/");
+    window.location.reload();
   };
 
   return (

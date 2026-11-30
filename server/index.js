@@ -26,7 +26,8 @@ import MediaAdminRoutes from "./Routes/Admin/Media.js";
 import CategoryAdminRoutes from "./Routes/Admin/Category.js";
 import TotalLikesAdminRoutes from "./Routes/Admin/TotalLikes.js";
 import TotalViewsAdminRoutes from "./Routes/Admin/TotalViews.js";
-import SEOSettingsRoutes from "./Routes/Admin/SEOSettings.js";
+import SitemapRoutes from "./Routes/Admin/SitemapRoutes.js";
+import RobotsRoutes from "./Routes/Admin/RobotsRoutes.js";
 
 // mongodb connect
 if (!mongoose.connection.readyState) {
@@ -67,9 +68,11 @@ app.use("/api/admin/terms", TermsAdminRoutes);
 app.use("/api/admin/help", HelpAdminRoutes);
 app.use("/api/admin", MediaAdminRoutes);
 app.use("/api/admin/categories", CategoryAdminRoutes);
-app.use("/api/admin/seo", SEOSettingsRoutes);
 app.use("/api/admin", TotalLikesAdminRoutes);
 app.use("/api/admin", TotalViewsAdminRoutes);
+
+app.use("/", SitemapRoutes);
+app.use("/", RobotsRoutes);
 
 app.get("/", (req, res) => {
   res.send("GlobeGreeks App successfully running on the server");

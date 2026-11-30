@@ -13,7 +13,7 @@ const Users = () => {
   const [searchResults, setSearchResults] = useState(null);
   const [sortSelected, setSortSelected] = useState("newest");
   const [search, setSearch] = useState("");
- 
+
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -27,7 +27,12 @@ const Users = () => {
           `${import.meta.env.VITE_BACKEND_URL}/api/admin/users`,
         );
         setUsers(res.data);
-        toast.success("Fetched all users data.");
+
+        if (res.data.length > 0) {
+          toast.success("Users loaded successfully!");
+        } else {
+          toast.info("No users available at the moment.");
+        }
       } catch (error) {
         toast.error("Failed to load all users data, Try again.");
       } finally {
@@ -52,10 +57,7 @@ const Users = () => {
         setSearchResults(res.data.user);
       } catch (error) {
         toast.error("Failed to load search data, refresh page and try again.");
-        console.log(
-          "Failed to load search data, refresh page and try again.",
-          error,
-        );
+
         setSearchResults([]);
       }
     };

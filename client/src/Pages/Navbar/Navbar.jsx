@@ -17,7 +17,8 @@ const Navbar = () => {
 
   const logout = () => {
     localStorage.removeItem("jwt");
-    window.location.href = "/user/login";
+    navigate("/user/login");
+    window.location.reload();
   };
 
   const navLinks = [

@@ -29,9 +29,7 @@ const AddCat = () => {
 
         setName(res.data.category.name);
         setIsActive(res.data.category.isActive);
-        console.log(res.data.category.isActive + " " + res.data.category.name);
       } catch (error) {
-        console.log("Error while getting category:", error);
         setFetchError(true);
         toast.error(
           error.response?.data?.message || "Failed to fetch category!",
@@ -74,7 +72,6 @@ const AddCat = () => {
 
       navigate("/admin/categories");
     } catch (error) {
-      console.log("Error while saving category: ", error);
       toast.error(error.response?.data?.message || "Something went wrong!");
     } finally {
       setIsSubmitting(false);

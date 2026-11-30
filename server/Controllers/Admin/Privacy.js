@@ -11,7 +11,7 @@ export const addUpdatePrivacyPolicy = async (req, res) => {
         type: "privacy_policy",
       },
       {
-        $set: { title, description, rules },
+        $set: { title, description, rules }, 
         $inc: { version: 1 },
       },
       { returnDocument: "after", upsert: true },
@@ -43,3 +43,4 @@ export const getPrivacyPolicy = async (req, res) => {
     res.status(500).json({ message: "Fetch Privacy Policy Error:--", error });
   }
 };
+ 
